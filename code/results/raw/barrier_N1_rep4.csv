@@ -1,0 +1,596 @@
+run_id,component,seq,t_ns,node_id,request_id,page_id,event,detail
+0006af0ba1f40fa0,manager,1,268569370912110,-1,0,0,listening,port=41315 nodes=1 pages=1
+0006af0ba1f40fa0,manager,2,268569372768106,0,1,0,register,registered=1/1
+0006af0ba1f40fa0,manager,3,268569372775270,-1,0,0,session_start,nodes=1 pages=1
+0006af0ba1f40fa0,manager,4,268569372845857,0,1,0,acquire,mode=W
+0006af0ba1f40fa0,manager,5,268569372853804,0,1,0,grant,mode=W ver=0 data=1 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,6,268569372901818,0,2,0,release,bytes=4096
+0006af0ba1f40fa0,manager,7,268569372907677,0,2,0,publish,ver=1
+0006af0ba1f40fa0,manager,8,268569372943761,0,3,0,barrier_arrive,id=0 gen=0
+0006af0ba1f40fa0,manager,9,268569372949205,-1,0,0,barrier_release,id=0 gen=0
+0006af0ba1f40fa0,manager,10,268569372983572,0,4,0,acquire,mode=R
+0006af0ba1f40fa0,manager,11,268569372989090,0,4,0,grant,mode=R ver=1 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,12,268569373038504,0,5,0,release,bytes=0
+0006af0ba1f40fa0,manager,13,268569373044127,0,6,0,barrier_arrive,id=0 gen=1
+0006af0ba1f40fa0,manager,14,268569373046509,-1,0,0,barrier_release,id=0 gen=1
+0006af0ba1f40fa0,manager,15,268569373083809,0,7,0,acquire,mode=W
+0006af0ba1f40fa0,manager,16,268569373089571,0,7,0,grant,mode=W ver=1 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,17,268569373127829,0,8,0,release,bytes=4096
+0006af0ba1f40fa0,manager,18,268569373133569,0,8,0,publish,ver=2
+0006af0ba1f40fa0,manager,19,268569373169065,0,9,0,barrier_arrive,id=0 gen=2
+0006af0ba1f40fa0,manager,20,268569373174527,-1,0,0,barrier_release,id=0 gen=2
+0006af0ba1f40fa0,manager,21,268569373208887,0,10,0,acquire,mode=R
+0006af0ba1f40fa0,manager,22,268569373214497,0,10,0,grant,mode=R ver=2 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,23,268569373249005,0,11,0,release,bytes=0
+0006af0ba1f40fa0,manager,24,268569373263645,0,12,0,barrier_arrive,id=0 gen=3
+0006af0ba1f40fa0,manager,25,268569373267664,-1,0,0,barrier_release,id=0 gen=3
+0006af0ba1f40fa0,manager,26,268569373300359,0,13,0,acquire,mode=W
+0006af0ba1f40fa0,manager,27,268569373305864,0,13,0,grant,mode=W ver=2 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,28,268569373341966,0,14,0,release,bytes=4096
+0006af0ba1f40fa0,manager,29,268569373347532,0,14,0,publish,ver=3
+0006af0ba1f40fa0,manager,30,268569373382041,0,15,0,barrier_arrive,id=0 gen=4
+0006af0ba1f40fa0,manager,31,268569373387301,-1,0,0,barrier_release,id=0 gen=4
+0006af0ba1f40fa0,manager,32,268569373421351,0,16,0,acquire,mode=R
+0006af0ba1f40fa0,manager,33,268569373426895,0,16,0,grant,mode=R ver=3 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,34,268569373461054,0,17,0,release,bytes=0
+0006af0ba1f40fa0,manager,35,268569373475509,0,18,0,barrier_arrive,id=0 gen=5
+0006af0ba1f40fa0,manager,36,268569373479492,-1,0,0,barrier_release,id=0 gen=5
+0006af0ba1f40fa0,manager,37,268569373511805,0,19,0,acquire,mode=W
+0006af0ba1f40fa0,manager,38,268569373517403,0,19,0,grant,mode=W ver=3 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,39,268569373553134,0,20,0,release,bytes=4096
+0006af0ba1f40fa0,manager,40,268569373558674,0,20,0,publish,ver=4
+0006af0ba1f40fa0,manager,41,268569373593240,0,21,0,barrier_arrive,id=0 gen=6
+0006af0ba1f40fa0,manager,42,268569373598589,-1,0,0,barrier_release,id=0 gen=6
+0006af0ba1f40fa0,manager,43,268569373632865,0,22,0,acquire,mode=R
+0006af0ba1f40fa0,manager,44,268569373638383,0,22,0,grant,mode=R ver=4 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,45,268569373672575,0,23,0,release,bytes=0
+0006af0ba1f40fa0,manager,46,268569373687145,0,24,0,barrier_arrive,id=0 gen=7
+0006af0ba1f40fa0,manager,47,268569373691086,-1,0,0,barrier_release,id=0 gen=7
+0006af0ba1f40fa0,manager,48,268569373723342,0,25,0,acquire,mode=W
+0006af0ba1f40fa0,manager,49,268569373728910,0,25,0,grant,mode=W ver=4 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,50,268569373764014,0,26,0,release,bytes=4096
+0006af0ba1f40fa0,manager,51,268569373769586,0,26,0,publish,ver=5
+0006af0ba1f40fa0,manager,52,268569373803982,0,27,0,barrier_arrive,id=0 gen=8
+0006af0ba1f40fa0,manager,53,268569373815195,-1,0,0,barrier_release,id=0 gen=8
+0006af0ba1f40fa0,manager,54,268569373854795,0,28,0,acquire,mode=R
+0006af0ba1f40fa0,manager,55,268569373860656,0,28,0,grant,mode=R ver=5 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,56,268569373895334,0,29,0,release,bytes=0
+0006af0ba1f40fa0,manager,57,268569373909828,0,30,0,barrier_arrive,id=0 gen=9
+0006af0ba1f40fa0,manager,58,268569373913945,-1,0,0,barrier_release,id=0 gen=9
+0006af0ba1f40fa0,manager,59,268569373946478,0,31,0,acquire,mode=W
+0006af0ba1f40fa0,manager,60,268569373952217,0,31,0,grant,mode=W ver=5 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,61,268569373987377,0,32,0,release,bytes=4096
+0006af0ba1f40fa0,manager,62,268569373993169,0,32,0,publish,ver=6
+0006af0ba1f40fa0,manager,63,268569374045058,0,33,0,barrier_arrive,id=0 gen=10
+0006af0ba1f40fa0,manager,64,268569374050871,-1,0,0,barrier_release,id=0 gen=10
+0006af0ba1f40fa0,manager,65,268569374085850,0,34,0,acquire,mode=R
+0006af0ba1f40fa0,manager,66,268569374091549,0,34,0,grant,mode=R ver=6 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,67,268569374125881,0,35,0,release,bytes=0
+0006af0ba1f40fa0,manager,68,268569374140519,0,36,0,barrier_arrive,id=0 gen=11
+0006af0ba1f40fa0,manager,69,268569374144556,-1,0,0,barrier_release,id=0 gen=11
+0006af0ba1f40fa0,manager,70,268569374176811,0,37,0,acquire,mode=W
+0006af0ba1f40fa0,manager,71,268569374182404,0,37,0,grant,mode=W ver=6 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,72,268569374217716,0,38,0,release,bytes=4096
+0006af0ba1f40fa0,manager,73,268569374223313,0,38,0,publish,ver=7
+0006af0ba1f40fa0,manager,74,268569374257521,0,39,0,barrier_arrive,id=0 gen=12
+0006af0ba1f40fa0,manager,75,268569374262946,-1,0,0,barrier_release,id=0 gen=12
+0006af0ba1f40fa0,manager,76,268569374296902,0,40,0,acquire,mode=R
+0006af0ba1f40fa0,manager,77,268569374302526,0,40,0,grant,mode=R ver=7 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,78,268569374336884,0,41,0,release,bytes=0
+0006af0ba1f40fa0,manager,79,268569374351400,0,42,0,barrier_arrive,id=0 gen=13
+0006af0ba1f40fa0,manager,80,268569374355477,-1,0,0,barrier_release,id=0 gen=13
+0006af0ba1f40fa0,manager,81,268569374387951,0,43,0,acquire,mode=W
+0006af0ba1f40fa0,manager,82,268569374393632,0,43,0,grant,mode=W ver=7 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,83,268569374431076,0,44,0,release,bytes=4096
+0006af0ba1f40fa0,manager,84,268569374436852,0,44,0,publish,ver=8
+0006af0ba1f40fa0,manager,85,268569374472288,0,45,0,barrier_arrive,id=0 gen=14
+0006af0ba1f40fa0,manager,86,268569374477847,-1,0,0,barrier_release,id=0 gen=14
+0006af0ba1f40fa0,manager,87,268569374512288,0,46,0,acquire,mode=R
+0006af0ba1f40fa0,manager,88,268569374517934,0,46,0,grant,mode=R ver=8 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,89,268569374552133,0,47,0,release,bytes=0
+0006af0ba1f40fa0,manager,90,268569374566796,0,48,0,barrier_arrive,id=0 gen=15
+0006af0ba1f40fa0,manager,91,268569374570783,-1,0,0,barrier_release,id=0 gen=15
+0006af0ba1f40fa0,manager,92,268569374603690,0,49,0,acquire,mode=W
+0006af0ba1f40fa0,manager,93,268569374609320,0,49,0,grant,mode=W ver=8 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,94,268569374644779,0,50,0,release,bytes=4096
+0006af0ba1f40fa0,manager,95,268569374650419,0,50,0,publish,ver=9
+0006af0ba1f40fa0,manager,96,268569374684950,0,51,0,barrier_arrive,id=0 gen=16
+0006af0ba1f40fa0,manager,97,268569374690388,-1,0,0,barrier_release,id=0 gen=16
+0006af0ba1f40fa0,manager,98,268569374724396,0,52,0,acquire,mode=R
+0006af0ba1f40fa0,manager,99,268569374729985,0,52,0,grant,mode=R ver=9 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,100,268569374764051,0,53,0,release,bytes=0
+0006af0ba1f40fa0,manager,101,268569374778846,0,54,0,barrier_arrive,id=0 gen=17
+0006af0ba1f40fa0,manager,102,268569374782985,-1,0,0,barrier_release,id=0 gen=17
+0006af0ba1f40fa0,manager,103,268569374815498,0,55,0,acquire,mode=W
+0006af0ba1f40fa0,manager,104,268569374821170,0,55,0,grant,mode=W ver=9 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,105,268569374856270,0,56,0,release,bytes=4096
+0006af0ba1f40fa0,manager,106,268569374864075,0,56,0,publish,ver=10
+0006af0ba1f40fa0,manager,107,268569374901205,0,57,0,barrier_arrive,id=0 gen=18
+0006af0ba1f40fa0,manager,108,268569374906768,-1,0,0,barrier_release,id=0 gen=18
+0006af0ba1f40fa0,manager,109,268569374940730,0,58,0,acquire,mode=R
+0006af0ba1f40fa0,manager,110,268569374946304,0,58,0,grant,mode=R ver=10 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,111,268569374987706,0,59,0,release,bytes=0
+0006af0ba1f40fa0,manager,112,268569374993420,0,60,0,barrier_arrive,id=0 gen=19
+0006af0ba1f40fa0,manager,113,268569374996483,-1,0,0,barrier_release,id=0 gen=19
+0006af0ba1f40fa0,manager,114,268569375035873,0,61,0,acquire,mode=W
+0006af0ba1f40fa0,manager,115,268569375041830,0,61,0,grant,mode=W ver=10 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,116,268569375083845,0,62,0,release,bytes=4096
+0006af0ba1f40fa0,manager,117,268569375089622,0,62,0,publish,ver=11
+0006af0ba1f40fa0,manager,118,268569375126294,0,63,0,barrier_arrive,id=0 gen=20
+0006af0ba1f40fa0,manager,119,268569375131755,-1,0,0,barrier_release,id=0 gen=20
+0006af0ba1f40fa0,manager,120,268569375165879,0,64,0,acquire,mode=R
+0006af0ba1f40fa0,manager,121,268569375171505,0,64,0,grant,mode=R ver=11 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,122,268569375205635,0,65,0,release,bytes=0
+0006af0ba1f40fa0,manager,123,268569375220069,0,66,0,barrier_arrive,id=0 gen=21
+0006af0ba1f40fa0,manager,124,268569375224158,-1,0,0,barrier_release,id=0 gen=21
+0006af0ba1f40fa0,manager,125,268569375256170,0,67,0,acquire,mode=W
+0006af0ba1f40fa0,manager,126,268569375261662,0,67,0,grant,mode=W ver=11 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,127,268569375296824,0,68,0,release,bytes=4096
+0006af0ba1f40fa0,manager,128,268569375302454,0,68,0,publish,ver=12
+0006af0ba1f40fa0,manager,129,268569375336832,0,69,0,barrier_arrive,id=0 gen=22
+0006af0ba1f40fa0,manager,130,268569375342240,-1,0,0,barrier_release,id=0 gen=22
+0006af0ba1f40fa0,manager,131,268569375376313,0,70,0,acquire,mode=R
+0006af0ba1f40fa0,manager,132,268569375381917,0,70,0,grant,mode=R ver=12 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,133,268569375415977,0,71,0,release,bytes=0
+0006af0ba1f40fa0,manager,134,268569375430829,0,72,0,barrier_arrive,id=0 gen=23
+0006af0ba1f40fa0,manager,135,268569375435206,-1,0,0,barrier_release,id=0 gen=23
+0006af0ba1f40fa0,manager,136,268569375470459,0,73,0,acquire,mode=W
+0006af0ba1f40fa0,manager,137,268569375476130,0,73,0,grant,mode=W ver=12 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,138,268569375511629,0,74,0,release,bytes=4096
+0006af0ba1f40fa0,manager,139,268569375517265,0,74,0,publish,ver=13
+0006af0ba1f40fa0,manager,140,268569375553277,0,75,0,barrier_arrive,id=0 gen=24
+0006af0ba1f40fa0,manager,141,268569375558707,-1,0,0,barrier_release,id=0 gen=24
+0006af0ba1f40fa0,manager,142,268569375609140,0,76,0,acquire,mode=R
+0006af0ba1f40fa0,manager,143,268569375614965,0,76,0,grant,mode=R ver=13 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,144,268569375651304,0,77,0,release,bytes=0
+0006af0ba1f40fa0,manager,145,268569375665864,0,78,0,barrier_arrive,id=0 gen=25
+0006af0ba1f40fa0,manager,146,268569375669940,-1,0,0,barrier_release,id=0 gen=25
+0006af0ba1f40fa0,manager,147,268569375702488,0,79,0,acquire,mode=W
+0006af0ba1f40fa0,manager,148,268569375708079,0,79,0,grant,mode=W ver=13 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,149,268569375743299,0,80,0,release,bytes=4096
+0006af0ba1f40fa0,manager,150,268569375748846,0,80,0,publish,ver=14
+0006af0ba1f40fa0,manager,151,268569375783172,0,81,0,barrier_arrive,id=0 gen=26
+0006af0ba1f40fa0,manager,152,268569375788517,-1,0,0,barrier_release,id=0 gen=26
+0006af0ba1f40fa0,manager,153,268569375822436,0,82,0,acquire,mode=R
+0006af0ba1f40fa0,manager,154,268569375827958,0,82,0,grant,mode=R ver=14 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,155,268569375862064,0,83,0,release,bytes=0
+0006af0ba1f40fa0,manager,156,268569375876314,0,84,0,barrier_arrive,id=0 gen=27
+0006af0ba1f40fa0,manager,157,268569375884063,-1,0,0,barrier_release,id=0 gen=27
+0006af0ba1f40fa0,manager,158,268569375919748,0,85,0,acquire,mode=W
+0006af0ba1f40fa0,manager,159,268569375925431,0,85,0,grant,mode=W ver=14 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,160,268569375960753,0,86,0,release,bytes=4096
+0006af0ba1f40fa0,manager,161,268569375966315,0,86,0,publish,ver=15
+0006af0ba1f40fa0,manager,162,268569376005063,0,87,0,barrier_arrive,id=0 gen=28
+0006af0ba1f40fa0,manager,163,268569376011867,-1,0,0,barrier_release,id=0 gen=28
+0006af0ba1f40fa0,manager,164,268569376048331,0,88,0,acquire,mode=R
+0006af0ba1f40fa0,manager,165,268569376053943,0,88,0,grant,mode=R ver=15 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,166,268569376088587,0,89,0,release,bytes=0
+0006af0ba1f40fa0,manager,167,268569376102989,0,90,0,barrier_arrive,id=0 gen=29
+0006af0ba1f40fa0,manager,168,268569376107020,-1,0,0,barrier_release,id=0 gen=29
+0006af0ba1f40fa0,manager,169,268569376139903,0,91,0,acquire,mode=W
+0006af0ba1f40fa0,manager,170,268569376145502,0,91,0,grant,mode=W ver=15 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,171,268569376182714,0,92,0,release,bytes=4096
+0006af0ba1f40fa0,manager,172,268569376188371,0,92,0,publish,ver=16
+0006af0ba1f40fa0,manager,173,268569376223390,0,93,0,barrier_arrive,id=0 gen=30
+0006af0ba1f40fa0,manager,174,268569376228853,-1,0,0,barrier_release,id=0 gen=30
+0006af0ba1f40fa0,manager,175,268569376263068,0,94,0,acquire,mode=R
+0006af0ba1f40fa0,manager,176,268569376268600,0,94,0,grant,mode=R ver=16 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,177,268569376302829,0,95,0,release,bytes=0
+0006af0ba1f40fa0,manager,178,268569376317456,0,96,0,barrier_arrive,id=0 gen=31
+0006af0ba1f40fa0,manager,179,268569376321462,-1,0,0,barrier_release,id=0 gen=31
+0006af0ba1f40fa0,manager,180,268569376353943,0,97,0,acquire,mode=W
+0006af0ba1f40fa0,manager,181,268569376359551,0,97,0,grant,mode=W ver=16 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,182,268569376394928,0,98,0,release,bytes=4096
+0006af0ba1f40fa0,manager,183,268569376400554,0,98,0,publish,ver=17
+0006af0ba1f40fa0,manager,184,268569376435655,0,99,0,barrier_arrive,id=0 gen=32
+0006af0ba1f40fa0,manager,185,268569376441149,-1,0,0,barrier_release,id=0 gen=32
+0006af0ba1f40fa0,manager,186,268569376475037,0,100,0,acquire,mode=R
+0006af0ba1f40fa0,manager,187,268569376480629,0,100,0,grant,mode=R ver=17 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,188,268569376514762,0,101,0,release,bytes=0
+0006af0ba1f40fa0,manager,189,268569376529418,0,102,0,barrier_arrive,id=0 gen=33
+0006af0ba1f40fa0,manager,190,268569376533514,-1,0,0,barrier_release,id=0 gen=33
+0006af0ba1f40fa0,manager,191,268569376566103,0,103,0,acquire,mode=W
+0006af0ba1f40fa0,manager,192,268569376571633,0,103,0,grant,mode=W ver=17 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,193,268569376607005,0,104,0,release,bytes=4096
+0006af0ba1f40fa0,manager,194,268569376612563,0,104,0,publish,ver=18
+0006af0ba1f40fa0,manager,195,268569376646986,0,105,0,barrier_arrive,id=0 gen=34
+0006af0ba1f40fa0,manager,196,268569376652385,-1,0,0,barrier_release,id=0 gen=34
+0006af0ba1f40fa0,manager,197,268569376686796,0,106,0,acquire,mode=R
+0006af0ba1f40fa0,manager,198,268569376692341,0,106,0,grant,mode=R ver=18 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,199,268569376726521,0,107,0,release,bytes=0
+0006af0ba1f40fa0,manager,200,268569376741082,0,108,0,barrier_arrive,id=0 gen=35
+0006af0ba1f40fa0,manager,201,268569376745238,-1,0,0,barrier_release,id=0 gen=35
+0006af0ba1f40fa0,manager,202,268569376778000,0,109,0,acquire,mode=W
+0006af0ba1f40fa0,manager,203,268569376783590,0,109,0,grant,mode=W ver=18 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,204,268569376819098,0,110,0,release,bytes=4096
+0006af0ba1f40fa0,manager,205,268569376824654,0,110,0,publish,ver=19
+0006af0ba1f40fa0,manager,206,268569376859136,0,111,0,barrier_arrive,id=0 gen=36
+0006af0ba1f40fa0,manager,207,268569376864543,-1,0,0,barrier_release,id=0 gen=36
+0006af0ba1f40fa0,manager,208,268569376898530,0,112,0,acquire,mode=R
+0006af0ba1f40fa0,manager,209,268569376907590,0,112,0,grant,mode=R ver=19 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,210,268569376944488,0,113,0,release,bytes=0
+0006af0ba1f40fa0,manager,211,268569376959085,0,114,0,barrier_arrive,id=0 gen=37
+0006af0ba1f40fa0,manager,212,268569376963185,-1,0,0,barrier_release,id=0 gen=37
+0006af0ba1f40fa0,manager,213,268569376995463,0,115,0,acquire,mode=W
+0006af0ba1f40fa0,manager,214,268569377007243,0,115,0,grant,mode=W ver=19 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,215,268569377045924,0,116,0,release,bytes=4096
+0006af0ba1f40fa0,manager,216,268569377051596,0,116,0,publish,ver=20
+0006af0ba1f40fa0,manager,217,268569377086895,0,117,0,barrier_arrive,id=0 gen=38
+0006af0ba1f40fa0,manager,218,268569377092323,-1,0,0,barrier_release,id=0 gen=38
+0006af0ba1f40fa0,manager,219,268569377126529,0,118,0,acquire,mode=R
+0006af0ba1f40fa0,manager,220,268569377132044,0,118,0,grant,mode=R ver=20 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,221,268569377166547,0,119,0,release,bytes=0
+0006af0ba1f40fa0,manager,222,268569377180884,0,120,0,barrier_arrive,id=0 gen=39
+0006af0ba1f40fa0,manager,223,268569377184987,-1,0,0,barrier_release,id=0 gen=39
+0006af0ba1f40fa0,manager,224,268569377217332,0,121,0,acquire,mode=W
+0006af0ba1f40fa0,manager,225,268569377222934,0,121,0,grant,mode=W ver=20 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,226,268569377258440,0,122,0,release,bytes=4096
+0006af0ba1f40fa0,manager,227,268569377263987,0,122,0,publish,ver=21
+0006af0ba1f40fa0,manager,228,268569377298369,0,123,0,barrier_arrive,id=0 gen=40
+0006af0ba1f40fa0,manager,229,268569377303833,-1,0,0,barrier_release,id=0 gen=40
+0006af0ba1f40fa0,manager,230,268569377337972,0,124,0,acquire,mode=R
+0006af0ba1f40fa0,manager,231,268569377343570,0,124,0,grant,mode=R ver=21 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,232,268569377377570,0,125,0,release,bytes=0
+0006af0ba1f40fa0,manager,233,268569377392034,0,126,0,barrier_arrive,id=0 gen=41
+0006af0ba1f40fa0,manager,234,268569377396195,-1,0,0,barrier_release,id=0 gen=41
+0006af0ba1f40fa0,manager,235,268569377428557,0,127,0,acquire,mode=W
+0006af0ba1f40fa0,manager,236,268569377434195,0,127,0,grant,mode=W ver=21 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,237,268569377469474,0,128,0,release,bytes=4096
+0006af0ba1f40fa0,manager,238,268569377475103,0,128,0,publish,ver=22
+0006af0ba1f40fa0,manager,239,268569377509536,0,129,0,barrier_arrive,id=0 gen=42
+0006af0ba1f40fa0,manager,240,268569377514915,-1,0,0,barrier_release,id=0 gen=42
+0006af0ba1f40fa0,manager,241,268569377549073,0,130,0,acquire,mode=R
+0006af0ba1f40fa0,manager,242,268569377554623,0,130,0,grant,mode=R ver=22 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,243,268569377588718,0,131,0,release,bytes=0
+0006af0ba1f40fa0,manager,244,268569377603104,0,132,0,barrier_arrive,id=0 gen=43
+0006af0ba1f40fa0,manager,245,268569377607177,-1,0,0,barrier_release,id=0 gen=43
+0006af0ba1f40fa0,manager,246,268569377639566,0,133,0,acquire,mode=W
+0006af0ba1f40fa0,manager,247,268569377645188,0,133,0,grant,mode=W ver=22 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,248,268569377680553,0,134,0,release,bytes=4096
+0006af0ba1f40fa0,manager,249,268569377686160,0,134,0,publish,ver=23
+0006af0ba1f40fa0,manager,250,268569377720607,0,135,0,barrier_arrive,id=0 gen=44
+0006af0ba1f40fa0,manager,251,268569377725996,-1,0,0,barrier_release,id=0 gen=44
+0006af0ba1f40fa0,manager,252,268569377760610,0,136,0,acquire,mode=R
+0006af0ba1f40fa0,manager,253,268569377766200,0,136,0,grant,mode=R ver=23 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,254,268569377800441,0,137,0,release,bytes=0
+0006af0ba1f40fa0,manager,255,268569377814625,0,138,0,barrier_arrive,id=0 gen=45
+0006af0ba1f40fa0,manager,256,268569377818667,-1,0,0,barrier_release,id=0 gen=45
+0006af0ba1f40fa0,manager,257,268569377851119,0,139,0,acquire,mode=W
+0006af0ba1f40fa0,manager,258,268569377856665,0,139,0,grant,mode=W ver=23 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,259,268569377897348,0,140,0,release,bytes=4096
+0006af0ba1f40fa0,manager,260,268569377904795,0,140,0,publish,ver=24
+0006af0ba1f40fa0,manager,261,268569377940051,0,141,0,barrier_arrive,id=0 gen=46
+0006af0ba1f40fa0,manager,262,268569377945627,-1,0,0,barrier_release,id=0 gen=46
+0006af0ba1f40fa0,manager,263,268569377979864,0,142,0,acquire,mode=R
+0006af0ba1f40fa0,manager,264,268569377985525,0,142,0,grant,mode=R ver=24 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,265,268569378026468,0,143,0,release,bytes=0
+0006af0ba1f40fa0,manager,266,268569378041155,0,144,0,barrier_arrive,id=0 gen=47
+0006af0ba1f40fa0,manager,267,268569378045298,-1,0,0,barrier_release,id=0 gen=47
+0006af0ba1f40fa0,manager,268,268569378078437,0,145,0,acquire,mode=W
+0006af0ba1f40fa0,manager,269,268569378084147,0,145,0,grant,mode=W ver=24 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,270,268569378119800,0,146,0,release,bytes=4096
+0006af0ba1f40fa0,manager,271,268569378125425,0,146,0,publish,ver=25
+0006af0ba1f40fa0,manager,272,268569378159821,0,147,0,barrier_arrive,id=0 gen=48
+0006af0ba1f40fa0,manager,273,268569378165330,-1,0,0,barrier_release,id=0 gen=48
+0006af0ba1f40fa0,manager,274,268569378199415,0,148,0,acquire,mode=R
+0006af0ba1f40fa0,manager,275,268569378205032,0,148,0,grant,mode=R ver=25 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,276,268569378239492,0,149,0,release,bytes=0
+0006af0ba1f40fa0,manager,277,268569378254047,0,150,0,barrier_arrive,id=0 gen=49
+0006af0ba1f40fa0,manager,278,268569378258131,-1,0,0,barrier_release,id=0 gen=49
+0006af0ba1f40fa0,manager,279,268569378290637,0,151,0,acquire,mode=W
+0006af0ba1f40fa0,manager,280,268569378296305,0,151,0,grant,mode=W ver=25 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,281,268569378331552,0,152,0,release,bytes=4096
+0006af0ba1f40fa0,manager,282,268569378337161,0,152,0,publish,ver=26
+0006af0ba1f40fa0,manager,283,268569378371578,0,153,0,barrier_arrive,id=0 gen=50
+0006af0ba1f40fa0,manager,284,268569378377015,-1,0,0,barrier_release,id=0 gen=50
+0006af0ba1f40fa0,manager,285,268569378411601,0,154,0,acquire,mode=R
+0006af0ba1f40fa0,manager,286,268569378417155,0,154,0,grant,mode=R ver=26 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,287,268569378451613,0,155,0,release,bytes=0
+0006af0ba1f40fa0,manager,288,268569378466073,0,156,0,barrier_arrive,id=0 gen=51
+0006af0ba1f40fa0,manager,289,268569378470164,-1,0,0,barrier_release,id=0 gen=51
+0006af0ba1f40fa0,manager,290,268569378502382,0,157,0,acquire,mode=W
+0006af0ba1f40fa0,manager,291,268569378508002,0,157,0,grant,mode=W ver=26 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,292,268569378543495,0,158,0,release,bytes=4096
+0006af0ba1f40fa0,manager,293,268569378549166,0,158,0,publish,ver=27
+0006af0ba1f40fa0,manager,294,268569378583714,0,159,0,barrier_arrive,id=0 gen=52
+0006af0ba1f40fa0,manager,295,268569378589126,-1,0,0,barrier_release,id=0 gen=52
+0006af0ba1f40fa0,manager,296,268569378623399,0,160,0,acquire,mode=R
+0006af0ba1f40fa0,manager,297,268569378628937,0,160,0,grant,mode=R ver=27 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,298,268569378663217,0,161,0,release,bytes=0
+0006af0ba1f40fa0,manager,299,268569378677915,0,162,0,barrier_arrive,id=0 gen=53
+0006af0ba1f40fa0,manager,300,268569378681981,-1,0,0,barrier_release,id=0 gen=53
+0006af0ba1f40fa0,manager,301,268569378714438,0,163,0,acquire,mode=W
+0006af0ba1f40fa0,manager,302,268569378720099,0,163,0,grant,mode=W ver=27 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,303,268569378755207,0,164,0,release,bytes=4096
+0006af0ba1f40fa0,manager,304,268569378760848,0,164,0,publish,ver=28
+0006af0ba1f40fa0,manager,305,268569378795748,0,165,0,barrier_arrive,id=0 gen=54
+0006af0ba1f40fa0,manager,306,268569378801138,-1,0,0,barrier_release,id=0 gen=54
+0006af0ba1f40fa0,manager,307,268569378835190,0,166,0,acquire,mode=R
+0006af0ba1f40fa0,manager,308,268569378840755,0,166,0,grant,mode=R ver=28 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,309,268569378875095,0,167,0,release,bytes=0
+0006af0ba1f40fa0,manager,310,268569378893585,0,168,0,barrier_arrive,id=0 gen=55
+0006af0ba1f40fa0,manager,311,268569378899463,-1,0,0,barrier_release,id=0 gen=55
+0006af0ba1f40fa0,manager,312,268569378932933,0,169,0,acquire,mode=W
+0006af0ba1f40fa0,manager,313,268569378938471,0,169,0,grant,mode=W ver=28 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,314,268569378973845,0,170,0,release,bytes=4096
+0006af0ba1f40fa0,manager,315,268569378979448,0,170,0,publish,ver=29
+0006af0ba1f40fa0,manager,316,268569379019573,0,171,0,barrier_arrive,id=0 gen=56
+0006af0ba1f40fa0,manager,317,268569379025215,-1,0,0,barrier_release,id=0 gen=56
+0006af0ba1f40fa0,manager,318,268569379060853,0,172,0,acquire,mode=R
+0006af0ba1f40fa0,manager,319,268569379066473,0,172,0,grant,mode=R ver=29 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,320,268569379101246,0,173,0,release,bytes=0
+0006af0ba1f40fa0,manager,321,268569379115648,0,174,0,barrier_arrive,id=0 gen=57
+0006af0ba1f40fa0,manager,322,268569379119648,-1,0,0,barrier_release,id=0 gen=57
+0006af0ba1f40fa0,manager,323,268569379151970,0,175,0,acquire,mode=W
+0006af0ba1f40fa0,manager,324,268569379157589,0,175,0,grant,mode=W ver=29 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,325,268569379192966,0,176,0,release,bytes=4096
+0006af0ba1f40fa0,manager,326,268569379198578,0,176,0,publish,ver=30
+0006af0ba1f40fa0,manager,327,268569379233037,0,177,0,barrier_arrive,id=0 gen=58
+0006af0ba1f40fa0,manager,328,268569379238476,-1,0,0,barrier_release,id=0 gen=58
+0006af0ba1f40fa0,manager,329,268569379272592,0,178,0,acquire,mode=R
+0006af0ba1f40fa0,manager,330,268569379278113,0,178,0,grant,mode=R ver=30 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,331,268569379312239,0,179,0,release,bytes=0
+0006af0ba1f40fa0,manager,332,268569379326718,0,180,0,barrier_arrive,id=0 gen=59
+0006af0ba1f40fa0,manager,333,268569379330721,-1,0,0,barrier_release,id=0 gen=59
+0006af0ba1f40fa0,manager,334,268569379363082,0,181,0,acquire,mode=W
+0006af0ba1f40fa0,manager,335,268569379368680,0,181,0,grant,mode=W ver=30 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,336,268569379405319,0,182,0,release,bytes=4096
+0006af0ba1f40fa0,manager,337,268569379410958,0,182,0,publish,ver=31
+0006af0ba1f40fa0,manager,338,268569379453911,0,183,0,barrier_arrive,id=0 gen=60
+0006af0ba1f40fa0,manager,339,268569379460709,-1,0,0,barrier_release,id=0 gen=60
+0006af0ba1f40fa0,manager,340,268569379495913,0,184,0,acquire,mode=R
+0006af0ba1f40fa0,manager,341,268569379501473,0,184,0,grant,mode=R ver=31 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,342,268569379536116,0,185,0,release,bytes=0
+0006af0ba1f40fa0,manager,343,268569379550718,0,186,0,barrier_arrive,id=0 gen=61
+0006af0ba1f40fa0,manager,344,268569379554820,-1,0,0,barrier_release,id=0 gen=61
+0006af0ba1f40fa0,manager,345,268569379587445,0,187,0,acquire,mode=W
+0006af0ba1f40fa0,manager,346,268569379593038,0,187,0,grant,mode=W ver=31 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,347,268569379628318,0,188,0,release,bytes=4096
+0006af0ba1f40fa0,manager,348,268569379633975,0,188,0,publish,ver=32
+0006af0ba1f40fa0,manager,349,268569379668403,0,189,0,barrier_arrive,id=0 gen=62
+0006af0ba1f40fa0,manager,350,268569379673848,-1,0,0,barrier_release,id=0 gen=62
+0006af0ba1f40fa0,manager,351,268569379707905,0,190,0,acquire,mode=R
+0006af0ba1f40fa0,manager,352,268569379713459,0,190,0,grant,mode=R ver=32 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,353,268569379747804,0,191,0,release,bytes=0
+0006af0ba1f40fa0,manager,354,268569379761986,0,192,0,barrier_arrive,id=0 gen=63
+0006af0ba1f40fa0,manager,355,268569379766028,-1,0,0,barrier_release,id=0 gen=63
+0006af0ba1f40fa0,manager,356,268569379798344,0,193,0,acquire,mode=W
+0006af0ba1f40fa0,manager,357,268569379803919,0,193,0,grant,mode=W ver=32 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,358,268569379839113,0,194,0,release,bytes=4096
+0006af0ba1f40fa0,manager,359,268569379844650,0,194,0,publish,ver=33
+0006af0ba1f40fa0,manager,360,268569379879535,0,195,0,barrier_arrive,id=0 gen=64
+0006af0ba1f40fa0,manager,361,268569379892306,-1,0,0,barrier_release,id=0 gen=64
+0006af0ba1f40fa0,manager,362,268569379929291,0,196,0,acquire,mode=R
+0006af0ba1f40fa0,manager,363,268569379934900,0,196,0,grant,mode=R ver=33 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,364,268569379969118,0,197,0,release,bytes=0
+0006af0ba1f40fa0,manager,365,268569379983558,0,198,0,barrier_arrive,id=0 gen=65
+0006af0ba1f40fa0,manager,366,268569379987621,-1,0,0,barrier_release,id=0 gen=65
+0006af0ba1f40fa0,manager,367,268569380088741,0,199,0,acquire,mode=W
+0006af0ba1f40fa0,manager,368,268569380094113,0,199,0,grant,mode=W ver=33 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,369,268569380169004,0,200,0,release,bytes=4096
+0006af0ba1f40fa0,manager,370,268569380173482,0,200,0,publish,ver=34
+0006af0ba1f40fa0,manager,371,268569380245661,0,201,0,barrier_arrive,id=0 gen=66
+0006af0ba1f40fa0,manager,372,268569380249973,-1,0,0,barrier_release,id=0 gen=66
+0006af0ba1f40fa0,manager,373,268569380331149,0,202,0,acquire,mode=R
+0006af0ba1f40fa0,manager,374,268569380335520,0,202,0,grant,mode=R ver=34 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,375,268569380407756,0,203,0,release,bytes=0
+0006af0ba1f40fa0,manager,376,268569380417972,0,204,0,barrier_arrive,id=0 gen=67
+0006af0ba1f40fa0,manager,377,268569380421571,-1,0,0,barrier_release,id=0 gen=67
+0006af0ba1f40fa0,manager,378,268569380477609,0,205,0,acquire,mode=W
+0006af0ba1f40fa0,manager,379,268569380481979,0,205,0,grant,mode=W ver=34 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,380,268569380547698,0,206,0,release,bytes=4096
+0006af0ba1f40fa0,manager,381,268569380552110,0,206,0,publish,ver=35
+0006af0ba1f40fa0,manager,382,268569380579240,0,207,0,barrier_arrive,id=0 gen=68
+0006af0ba1f40fa0,manager,383,268569380583480,-1,0,0,barrier_release,id=0 gen=68
+0006af0ba1f40fa0,manager,384,268569380609848,0,208,0,acquire,mode=R
+0006af0ba1f40fa0,manager,385,268569380614238,0,208,0,grant,mode=R ver=35 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,386,268569380640733,0,209,0,release,bytes=0
+0006af0ba1f40fa0,manager,387,268569380650772,0,210,0,barrier_arrive,id=0 gen=69
+0006af0ba1f40fa0,manager,388,268569380654387,-1,0,0,barrier_release,id=0 gen=69
+0006af0ba1f40fa0,manager,389,268569380680072,0,211,0,acquire,mode=W
+0006af0ba1f40fa0,manager,390,268569380684500,0,211,0,grant,mode=W ver=35 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,391,268569380711886,0,212,0,release,bytes=4096
+0006af0ba1f40fa0,manager,392,268569380716347,0,212,0,publish,ver=36
+0006af0ba1f40fa0,manager,393,268569380743014,0,213,0,barrier_arrive,id=0 gen=70
+0006af0ba1f40fa0,manager,394,268569380747347,-1,0,0,barrier_release,id=0 gen=70
+0006af0ba1f40fa0,manager,395,268569380784346,0,214,0,acquire,mode=R
+0006af0ba1f40fa0,manager,396,268569380791300,0,214,0,grant,mode=R ver=36 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,397,268569380831072,0,215,0,release,bytes=0
+0006af0ba1f40fa0,manager,398,268569380837619,0,216,0,barrier_arrive,id=0 gen=71
+0006af0ba1f40fa0,manager,399,268569380841516,-1,0,0,barrier_release,id=0 gen=71
+0006af0ba1f40fa0,manager,400,268569380871902,0,217,0,acquire,mode=W
+0006af0ba1f40fa0,manager,401,268569380877671,0,217,0,grant,mode=W ver=36 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,402,268569380910707,0,218,0,release,bytes=4096
+0006af0ba1f40fa0,manager,403,268569380916197,0,218,0,publish,ver=37
+0006af0ba1f40fa0,manager,404,268569380946637,0,219,0,barrier_arrive,id=0 gen=72
+0006af0ba1f40fa0,manager,405,268569380952601,-1,0,0,barrier_release,id=0 gen=72
+0006af0ba1f40fa0,manager,406,268569380982847,0,220,0,acquire,mode=R
+0006af0ba1f40fa0,manager,407,268569380987802,0,220,0,grant,mode=R ver=37 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,408,268569381029635,0,221,0,release,bytes=0
+0006af0ba1f40fa0,manager,409,268569381035063,0,222,0,barrier_arrive,id=0 gen=73
+0006af0ba1f40fa0,manager,410,268569381038072,-1,0,0,barrier_release,id=0 gen=73
+0006af0ba1f40fa0,manager,411,268569381064825,0,223,0,acquire,mode=W
+0006af0ba1f40fa0,manager,412,268569381072894,0,223,0,grant,mode=W ver=37 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,413,268569381104135,0,224,0,release,bytes=4096
+0006af0ba1f40fa0,manager,414,268569381108783,0,224,0,publish,ver=38
+0006af0ba1f40fa0,manager,415,268569381137640,0,225,0,barrier_arrive,id=0 gen=74
+0006af0ba1f40fa0,manager,416,268569381142132,-1,0,0,barrier_release,id=0 gen=74
+0006af0ba1f40fa0,manager,417,268569381169329,0,226,0,acquire,mode=R
+0006af0ba1f40fa0,manager,418,268569381173720,0,226,0,grant,mode=R ver=38 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,419,268569381200194,0,227,0,release,bytes=0
+0006af0ba1f40fa0,manager,420,268569381210489,0,228,0,barrier_arrive,id=0 gen=75
+0006af0ba1f40fa0,manager,421,268569381214064,-1,0,0,barrier_release,id=0 gen=75
+0006af0ba1f40fa0,manager,422,268569381239595,0,229,0,acquire,mode=W
+0006af0ba1f40fa0,manager,423,268569381244023,0,229,0,grant,mode=W ver=38 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,424,268569381282660,0,230,0,release,bytes=4096
+0006af0ba1f40fa0,manager,425,268569381288623,0,230,0,publish,ver=39
+0006af0ba1f40fa0,manager,426,268569381323548,0,231,0,barrier_arrive,id=0 gen=76
+0006af0ba1f40fa0,manager,427,268569381329047,-1,0,0,barrier_release,id=0 gen=76
+0006af0ba1f40fa0,manager,428,268569381363298,0,232,0,acquire,mode=R
+0006af0ba1f40fa0,manager,429,268569381368969,0,232,0,grant,mode=R ver=39 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,430,268569381403142,0,233,0,release,bytes=0
+0006af0ba1f40fa0,manager,431,268569381417839,0,234,0,barrier_arrive,id=0 gen=77
+0006af0ba1f40fa0,manager,432,268569381421903,-1,0,0,barrier_release,id=0 gen=77
+0006af0ba1f40fa0,manager,433,268569381454453,0,235,0,acquire,mode=W
+0006af0ba1f40fa0,manager,434,268569381460095,0,235,0,grant,mode=W ver=39 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,435,268569381495775,0,236,0,release,bytes=4096
+0006af0ba1f40fa0,manager,436,268569381501449,0,236,0,publish,ver=40
+0006af0ba1f40fa0,manager,437,268569381536153,0,237,0,barrier_arrive,id=0 gen=78
+0006af0ba1f40fa0,manager,438,268569381541609,-1,0,0,barrier_release,id=0 gen=78
+0006af0ba1f40fa0,manager,439,268569381575933,0,238,0,acquire,mode=R
+0006af0ba1f40fa0,manager,440,268569381581603,0,238,0,grant,mode=R ver=40 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,441,268569381616029,0,239,0,release,bytes=0
+0006af0ba1f40fa0,manager,442,268569381630855,0,240,0,barrier_arrive,id=0 gen=79
+0006af0ba1f40fa0,manager,443,268569381634986,-1,0,0,barrier_release,id=0 gen=79
+0006af0ba1f40fa0,manager,444,268569381667762,0,241,0,acquire,mode=W
+0006af0ba1f40fa0,manager,445,268569381673424,0,241,0,grant,mode=W ver=40 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,446,268569381708934,0,242,0,release,bytes=4096
+0006af0ba1f40fa0,manager,447,268569381714537,0,242,0,publish,ver=41
+0006af0ba1f40fa0,manager,448,268569381749081,0,243,0,barrier_arrive,id=0 gen=80
+0006af0ba1f40fa0,manager,449,268569381754574,-1,0,0,barrier_release,id=0 gen=80
+0006af0ba1f40fa0,manager,450,268569381788733,0,244,0,acquire,mode=R
+0006af0ba1f40fa0,manager,451,268569381794359,0,244,0,grant,mode=R ver=41 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,452,268569381828795,0,245,0,release,bytes=0
+0006af0ba1f40fa0,manager,453,268569381843442,0,246,0,barrier_arrive,id=0 gen=81
+0006af0ba1f40fa0,manager,454,268569381847662,-1,0,0,barrier_release,id=0 gen=81
+0006af0ba1f40fa0,manager,455,268569381880335,0,247,0,acquire,mode=W
+0006af0ba1f40fa0,manager,456,268569381886020,0,247,0,grant,mode=W ver=41 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,457,268569381921204,0,248,0,release,bytes=4096
+0006af0ba1f40fa0,manager,458,268569381926802,0,248,0,publish,ver=42
+0006af0ba1f40fa0,manager,459,268569381961820,0,249,0,barrier_arrive,id=0 gen=82
+0006af0ba1f40fa0,manager,460,268569381967323,-1,0,0,barrier_release,id=0 gen=82
+0006af0ba1f40fa0,manager,461,268569382010452,0,250,0,acquire,mode=R
+0006af0ba1f40fa0,manager,462,268569382016611,0,250,0,grant,mode=R ver=42 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,463,268569382058074,0,251,0,release,bytes=0
+0006af0ba1f40fa0,manager,464,268569382074665,0,252,0,barrier_arrive,id=0 gen=83
+0006af0ba1f40fa0,manager,465,268569382078887,-1,0,0,barrier_release,id=0 gen=83
+0006af0ba1f40fa0,manager,466,268569382112112,0,253,0,acquire,mode=W
+0006af0ba1f40fa0,manager,467,268569382117889,0,253,0,grant,mode=W ver=42 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,468,268569382153303,0,254,0,release,bytes=4096
+0006af0ba1f40fa0,manager,469,268569382158996,0,254,0,publish,ver=43
+0006af0ba1f40fa0,manager,470,268569382193275,0,255,0,barrier_arrive,id=0 gen=84
+0006af0ba1f40fa0,manager,471,268569382198720,-1,0,0,barrier_release,id=0 gen=84
+0006af0ba1f40fa0,manager,472,268569382232814,0,256,0,acquire,mode=R
+0006af0ba1f40fa0,manager,473,268569382238395,0,256,0,grant,mode=R ver=43 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,474,268569382272626,0,257,0,release,bytes=0
+0006af0ba1f40fa0,manager,475,268569382286924,0,258,0,barrier_arrive,id=0 gen=85
+0006af0ba1f40fa0,manager,476,268569382291048,-1,0,0,barrier_release,id=0 gen=85
+0006af0ba1f40fa0,manager,477,268569382323566,0,259,0,acquire,mode=W
+0006af0ba1f40fa0,manager,478,268569382329183,0,259,0,grant,mode=W ver=43 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,479,268569382364943,0,260,0,release,bytes=4096
+0006af0ba1f40fa0,manager,480,268569382370469,0,260,0,publish,ver=44
+0006af0ba1f40fa0,manager,481,268569382404763,0,261,0,barrier_arrive,id=0 gen=86
+0006af0ba1f40fa0,manager,482,268569382410205,-1,0,0,barrier_release,id=0 gen=86
+0006af0ba1f40fa0,manager,483,268569382444562,0,262,0,acquire,mode=R
+0006af0ba1f40fa0,manager,484,268569382450083,0,262,0,grant,mode=R ver=44 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,485,268569382484431,0,263,0,release,bytes=0
+0006af0ba1f40fa0,manager,486,268569382498668,0,264,0,barrier_arrive,id=0 gen=87
+0006af0ba1f40fa0,manager,487,268569382502924,-1,0,0,barrier_release,id=0 gen=87
+0006af0ba1f40fa0,manager,488,268569382535242,0,265,0,acquire,mode=W
+0006af0ba1f40fa0,manager,489,268569382540915,0,265,0,grant,mode=W ver=44 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,490,268569382575972,0,266,0,release,bytes=4096
+0006af0ba1f40fa0,manager,491,268569382581537,0,266,0,publish,ver=45
+0006af0ba1f40fa0,manager,492,268569382615722,0,267,0,barrier_arrive,id=0 gen=88
+0006af0ba1f40fa0,manager,493,268569382621169,-1,0,0,barrier_release,id=0 gen=88
+0006af0ba1f40fa0,manager,494,268569382655202,0,268,0,acquire,mode=R
+0006af0ba1f40fa0,manager,495,268569382660782,0,268,0,grant,mode=R ver=45 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,496,268569382695229,0,269,0,release,bytes=0
+0006af0ba1f40fa0,manager,497,268569382709402,0,270,0,barrier_arrive,id=0 gen=89
+0006af0ba1f40fa0,manager,498,268569382713409,-1,0,0,barrier_release,id=0 gen=89
+0006af0ba1f40fa0,manager,499,268569382745942,0,271,0,acquire,mode=W
+0006af0ba1f40fa0,manager,500,268569382751561,0,271,0,grant,mode=W ver=45 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,501,268569382786677,0,272,0,release,bytes=4096
+0006af0ba1f40fa0,manager,502,268569382792237,0,272,0,publish,ver=46
+0006af0ba1f40fa0,manager,503,268569382826348,0,273,0,barrier_arrive,id=0 gen=90
+0006af0ba1f40fa0,manager,504,268569382831801,-1,0,0,barrier_release,id=0 gen=90
+0006af0ba1f40fa0,manager,505,268569382865708,0,274,0,acquire,mode=R
+0006af0ba1f40fa0,manager,506,268569382871217,0,274,0,grant,mode=R ver=46 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,507,268569382905489,0,275,0,release,bytes=0
+0006af0ba1f40fa0,manager,508,268569382919682,0,276,0,barrier_arrive,id=0 gen=91
+0006af0ba1f40fa0,manager,509,268569382923721,-1,0,0,barrier_release,id=0 gen=91
+0006af0ba1f40fa0,manager,510,268569382956459,0,277,0,acquire,mode=W
+0006af0ba1f40fa0,manager,511,268569382962144,0,277,0,grant,mode=W ver=46 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,512,268569383005428,0,278,0,release,bytes=4096
+0006af0ba1f40fa0,manager,513,268569383011390,0,278,0,publish,ver=47
+0006af0ba1f40fa0,manager,514,268569383052071,0,279,0,barrier_arrive,id=0 gen=92
+0006af0ba1f40fa0,manager,515,268569383059316,-1,0,0,barrier_release,id=0 gen=92
+0006af0ba1f40fa0,manager,516,268569383094114,0,280,0,acquire,mode=R
+0006af0ba1f40fa0,manager,517,268569383099723,0,280,0,grant,mode=R ver=47 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,518,268569383134245,0,281,0,release,bytes=0
+0006af0ba1f40fa0,manager,519,268569383148488,0,282,0,barrier_arrive,id=0 gen=93
+0006af0ba1f40fa0,manager,520,268569383152560,-1,0,0,barrier_release,id=0 gen=93
+0006af0ba1f40fa0,manager,521,268569383184670,0,283,0,acquire,mode=W
+0006af0ba1f40fa0,manager,522,268569383190382,0,283,0,grant,mode=W ver=47 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,523,268569383225538,0,284,0,release,bytes=4096
+0006af0ba1f40fa0,manager,524,268569383231185,0,284,0,publish,ver=48
+0006af0ba1f40fa0,manager,525,268569383265289,0,285,0,barrier_arrive,id=0 gen=94
+0006af0ba1f40fa0,manager,526,268569383270748,-1,0,0,barrier_release,id=0 gen=94
+0006af0ba1f40fa0,manager,527,268569383305003,0,286,0,acquire,mode=R
+0006af0ba1f40fa0,manager,528,268569383310558,0,286,0,grant,mode=R ver=48 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,529,268569383344884,0,287,0,release,bytes=0
+0006af0ba1f40fa0,manager,530,268569383359307,0,288,0,barrier_arrive,id=0 gen=95
+0006af0ba1f40fa0,manager,531,268569383363437,-1,0,0,barrier_release,id=0 gen=95
+0006af0ba1f40fa0,manager,532,268569383395761,0,289,0,acquire,mode=W
+0006af0ba1f40fa0,manager,533,268569383401447,0,289,0,grant,mode=W ver=48 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,534,268569383436550,0,290,0,release,bytes=4096
+0006af0ba1f40fa0,manager,535,268569383442288,0,290,0,publish,ver=49
+0006af0ba1f40fa0,manager,536,268569383476711,0,291,0,barrier_arrive,id=0 gen=96
+0006af0ba1f40fa0,manager,537,268569383482180,-1,0,0,barrier_release,id=0 gen=96
+0006af0ba1f40fa0,manager,538,268569383516259,0,292,0,acquire,mode=R
+0006af0ba1f40fa0,manager,539,268569383521920,0,292,0,grant,mode=R ver=49 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,540,268569383556051,0,293,0,release,bytes=0
+0006af0ba1f40fa0,manager,541,268569383570317,0,294,0,barrier_arrive,id=0 gen=97
+0006af0ba1f40fa0,manager,542,268569383574376,-1,0,0,barrier_release,id=0 gen=97
+0006af0ba1f40fa0,manager,543,268569383606502,0,295,0,acquire,mode=W
+0006af0ba1f40fa0,manager,544,268569383612215,0,295,0,grant,mode=W ver=49 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fa0,manager,545,268569383647309,0,296,0,release,bytes=4096
+0006af0ba1f40fa0,manager,546,268569383652976,0,296,0,publish,ver=50
+0006af0ba1f40fa0,manager,547,268569383687100,0,297,0,barrier_arrive,id=0 gen=98
+0006af0ba1f40fa0,manager,548,268569383692518,-1,0,0,barrier_release,id=0 gen=98
+0006af0ba1f40fa0,manager,549,268569383726383,0,298,0,acquire,mode=R
+0006af0ba1f40fa0,manager,550,268569383731983,0,298,0,grant,mode=R ver=50 data=0 writer=-1 readers=1 pending=0
+0006af0ba1f40fa0,manager,551,268569383766507,0,299,0,release,bytes=0
+0006af0ba1f40fa0,manager,552,268569383780973,0,300,0,barrier_arrive,id=0 gen=99
+0006af0ba1f40fa0,manager,553,268569383784991,-1,0,0,barrier_release,id=0 gen=99
+0006af0ba1f40fa0,manager,554,268569383817356,0,301,0,barrier_arrive,id=1 gen=0
+0006af0ba1f40fa0,manager,555,268569383822947,-1,0,0,barrier_release,id=1 gen=0
+0006af0ba1f40fa0,manager,556,268569383857103,0,302,0,barrier_arrive,id=1 gen=1
+0006af0ba1f40fa0,manager,557,268569383862599,-1,0,0,barrier_release,id=1 gen=1
+0006af0ba1f40fa0,manager,558,268569383896712,0,303,0,barrier_arrive,id=1 gen=2
+0006af0ba1f40fa0,manager,559,268569383902251,-1,0,0,barrier_release,id=1 gen=2
+0006af0ba1f40fa0,manager,560,268569383936229,0,304,0,barrier_arrive,id=1 gen=3
+0006af0ba1f40fa0,manager,561,268569383941761,-1,0,0,barrier_release,id=1 gen=3
+0006af0ba1f40fa0,manager,562,268569383975621,0,305,0,barrier_arrive,id=1 gen=4
+0006af0ba1f40fa0,manager,563,268569383981133,-1,0,0,barrier_release,id=1 gen=4
+0006af0ba1f40fa0,manager,564,268569384026598,0,306,0,barrier_arrive,id=1 gen=5
+0006af0ba1f40fa0,manager,565,268569384036428,-1,0,0,barrier_release,id=1 gen=5
+0006af0ba1f40fa0,manager,566,268569384075238,0,307,0,barrier_arrive,id=1 gen=6
+0006af0ba1f40fa0,manager,567,268569384080887,-1,0,0,barrier_release,id=1 gen=6
+0006af0ba1f40fa0,manager,568,268569384115396,0,308,0,barrier_arrive,id=1 gen=7
+0006af0ba1f40fa0,manager,569,268569384120995,-1,0,0,barrier_release,id=1 gen=7
+0006af0ba1f40fa0,manager,570,268569384155105,0,309,0,barrier_arrive,id=1 gen=8
+0006af0ba1f40fa0,manager,571,268569384160616,-1,0,0,barrier_release,id=1 gen=8
+0006af0ba1f40fa0,manager,572,268569384194563,0,310,0,barrier_arrive,id=1 gen=9
+0006af0ba1f40fa0,manager,573,268569384200117,-1,0,0,barrier_release,id=1 gen=9
+0006af0ba1f40fa0,manager,574,268569384234311,0,311,0,barrier_arrive,id=1 gen=10
+0006af0ba1f40fa0,manager,575,268569384239828,-1,0,0,barrier_release,id=1 gen=10
+0006af0ba1f40fa0,manager,576,268569384274745,0,312,0,barrier_arrive,id=1 gen=11
+0006af0ba1f40fa0,manager,577,268569384280237,-1,0,0,barrier_release,id=1 gen=11
+0006af0ba1f40fa0,manager,578,268569384314488,0,313,0,barrier_arrive,id=1 gen=12
+0006af0ba1f40fa0,manager,579,268569384319974,-1,0,0,barrier_release,id=1 gen=12
+0006af0ba1f40fa0,manager,580,268569384353868,0,314,0,barrier_arrive,id=1 gen=13
+0006af0ba1f40fa0,manager,581,268569384359381,-1,0,0,barrier_release,id=1 gen=13
+0006af0ba1f40fa0,manager,582,268569384393356,0,315,0,barrier_arrive,id=1 gen=14
+0006af0ba1f40fa0,manager,583,268569384398786,-1,0,0,barrier_release,id=1 gen=14
+0006af0ba1f40fa0,manager,584,268569384432614,0,316,0,barrier_arrive,id=1 gen=15
+0006af0ba1f40fa0,manager,585,268569384438097,-1,0,0,barrier_release,id=1 gen=15
+0006af0ba1f40fa0,manager,586,268569384472002,0,317,0,barrier_arrive,id=1 gen=16
+0006af0ba1f40fa0,manager,587,268569384477402,-1,0,0,barrier_release,id=1 gen=16
+0006af0ba1f40fa0,manager,588,268569384511452,0,318,0,barrier_arrive,id=1 gen=17
+0006af0ba1f40fa0,manager,589,268569384516923,-1,0,0,barrier_release,id=1 gen=17
+0006af0ba1f40fa0,manager,590,268569384550743,0,319,0,barrier_arrive,id=1 gen=18
+0006af0ba1f40fa0,manager,591,268569384556237,-1,0,0,barrier_release,id=1 gen=18
+0006af0ba1f40fa0,manager,592,268569384590129,0,320,0,barrier_arrive,id=1 gen=19
+0006af0ba1f40fa0,manager,593,268569384595592,-1,0,0,barrier_release,id=1 gen=19
+0006af0ba1f40fa0,manager,594,268569384629966,0,321,0,bye,
+0006af0ba1f40fa0,manager,595,268569384657883,-1,0,0,session_end,all nodes finalized

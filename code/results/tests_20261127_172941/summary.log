@@ -1,0 +1,78 @@
+============================================================
+ PROJECT 3 - AUTOMATED TEST SUITE
+============================================================
+Date: vie 27 nov 17:29:41 CST 2026
+Project: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code
+Timeout: 600 seconds per test
+Logs: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/tests_20261127_172941
+
+[1/3] Cleaning project...
+rm -rf bin
+
+[2/3] Compiling project...
+mkdir -p bin
+mkdir -p bin/obj
+for f in src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c; do cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -c $f -o bin/obj/$(basename $f .c).o || exit 1; done
+ar rcs bin/libdsm.a bin/obj/*.o
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude src/manager.c bin/libdsm.a -o bin/dsm_manager -pthread
+
+[3/3] Running test scripts...
+
+------------------------------------------------------------
+Running: t_00_build.sh
+------------------------------------------------------------
+[PASS] t_00_build.sh (0s)
+
+------------------------------------------------------------
+Running: t_01_transport.sh
+------------------------------------------------------------
+[FAIL] t_01_transport.sh (exit code: 1)
+
+------------------------------------------------------------
+Running: t_02_session.sh
+------------------------------------------------------------
+FAIL: DSM_init args '127.0.0.1 9 5 0': got '127', want '1'
+[FAIL] t_02_session.sh (exit code: 1)
+
+------------------------------------------------------------
+Running: t_03_coherence.sh
+------------------------------------------------------------
+/home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/tests/t_03_coherence.sh: línea 32: bin/t_03_coherence: No existe el fichero o el directorio
+FAIL: s1: workers failed
+[FAIL] t_03_coherence.sh (exit code: 1)
+
+------------------------------------------------------------
+Running: t_03_dir.sh
+------------------------------------------------------------
+[FAIL] t_03_dir.sh (exit code: 1)
+
+------------------------------------------------------------
+Running: t_04_barrier.sh
+------------------------------------------------------------
+/home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/tests/t_04_barrier.sh: línea 17: bin/t_04_barrier: No existe el fichero o el directorio
+FAIL: N=1 workers
+[FAIL] t_04_barrier.sh (exit code: 1)
+
+------------------------------------------------------------
+Running: t_04_bar.sh
+------------------------------------------------------------
+[FAIL] t_04_bar.sh (exit code: 1)
+
+============================================================
+ TEST RESULTS
+============================================================
+Total tests : 7
+Passed      : 1
+Failed      : 6
+Duration    : 1 seconds
+Logs        : /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/tests_20261127_172941
+
+Failed tests:
+  - t_01_transport.sh
+  - t_02_session.sh
+  - t_03_coherence.sh
+  - t_03_dir.sh
+  - t_04_barrier.sh
+  - t_04_bar.sh
+
+RESULT: TEST SUITE FAILED

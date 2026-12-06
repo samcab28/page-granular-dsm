@@ -1,0 +1,162 @@
+============================================================
+ PROJECT 3 - STRESS TEST SUITE
+============================================================
+Date: vie 27 nov 17:43:07 CST 2026
+Project: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code
+Iterations: 10
+Timeout: 600 seconds per test
+Logs: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/stress_20261127_174307
+
+[1/2] Compiling project and test binaries...
+make: No se hace nada para 'all'.
+make: 'bin/t_01_transport' está actualizado.
+make: 'bin/t_02_session' está actualizado.
+make: 'bin/t_03_coherence' está actualizado.
+make: 'bin/t_03_dir' está actualizado.
+make: 'bin/t_04_bar' está actualizado.
+make: 'bin/t_04_barrier' está actualizado.
+
+[2/2] Running stress tests...
+
+============================================================
+ ITERATION 1 / 10
+============================================================
+[PASS] t_01_transport.sh         579 ms
+[PASS] t_02_session.sh           363 ms
+[PASS] t_03_coherence.sh         161 ms
+[PASS] t_03_dir.sh               54 ms
+[PASS] t_04_barrier.sh           91 ms
+[PASS] t_04_bar.sh               6 ms
+
+Accumulated passed: 6
+Accumulated failed: 0
+
+============================================================
+ ITERATION 2 / 10
+============================================================
+[PASS] t_01_transport.sh         581 ms
+[PASS] t_02_session.sh           365 ms
+[PASS] t_03_coherence.sh         159 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           89 ms
+[PASS] t_04_bar.sh               5 ms
+
+Accumulated passed: 12
+Accumulated failed: 0
+
+============================================================
+ ITERATION 3 / 10
+============================================================
+[PASS] t_01_transport.sh         574 ms
+[PASS] t_02_session.sh           363 ms
+[PASS] t_03_coherence.sh         154 ms
+[PASS] t_03_dir.sh               49 ms
+[PASS] t_04_barrier.sh           93 ms
+[PASS] t_04_bar.sh               6 ms
+
+Accumulated passed: 18
+Accumulated failed: 0
+
+============================================================
+ ITERATION 4 / 10
+============================================================
+[PASS] t_01_transport.sh         592 ms
+[PASS] t_02_session.sh           365 ms
+[PASS] t_03_coherence.sh         160 ms
+[PASS] t_03_dir.sh               52 ms
+[PASS] t_04_barrier.sh           92 ms
+[PASS] t_04_bar.sh               5 ms
+
+Accumulated passed: 24
+Accumulated failed: 0
+
+============================================================
+ ITERATION 5 / 10
+============================================================
+[PASS] t_01_transport.sh         585 ms
+[PASS] t_02_session.sh           366 ms
+[PASS] t_03_coherence.sh         155 ms
+[PASS] t_03_dir.sh               51 ms
+[PASS] t_04_barrier.sh           85 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 30
+Accumulated failed: 0
+
+============================================================
+ ITERATION 6 / 10
+============================================================
+[PASS] t_01_transport.sh         579 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         171 ms
+[PASS] t_03_dir.sh               53 ms
+[PASS] t_04_barrier.sh           90 ms
+[PASS] t_04_bar.sh               6 ms
+
+Accumulated passed: 36
+Accumulated failed: 0
+
+============================================================
+ ITERATION 7 / 10
+============================================================
+[PASS] t_01_transport.sh         576 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         151 ms
+[PASS] t_03_dir.sh               50 ms
+[PASS] t_04_barrier.sh           91 ms
+[PASS] t_04_bar.sh               5 ms
+
+Accumulated passed: 42
+Accumulated failed: 0
+
+============================================================
+ ITERATION 8 / 10
+============================================================
+[PASS] t_01_transport.sh         588 ms
+[PASS] t_02_session.sh           362 ms
+[PASS] t_03_coherence.sh         154 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           86 ms
+[PASS] t_04_bar.sh               5 ms
+
+Accumulated passed: 48
+Accumulated failed: 0
+
+============================================================
+ ITERATION 9 / 10
+============================================================
+[PASS] t_01_transport.sh         575 ms
+[PASS] t_02_session.sh           362 ms
+[PASS] t_03_coherence.sh         164 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           87 ms
+[PASS] t_04_bar.sh               5 ms
+
+Accumulated passed: 54
+Accumulated failed: 0
+
+============================================================
+ ITERATION 10 / 10
+============================================================
+[PASS] t_01_transport.sh         577 ms
+[PASS] t_02_session.sh           366 ms
+[PASS] t_03_coherence.sh         156 ms
+[PASS] t_03_dir.sh               49 ms
+[PASS] t_04_barrier.sh           89 ms
+[PASS] t_04_bar.sh               5 ms
+
+Accumulated passed: 60
+Accumulated failed: 0
+
+============================================================
+ STRESS TEST RESULTS
+============================================================
+Iterations  : 10
+Total tests : 60
+Passed      : 60
+Failed      : 0
+Duration    : 13 seconds
+CSV report  : /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/stress_20261127_174307/results.csv
+Logs        : /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/stress_20261127_174307
+
+RESULT: ALL STRESS TESTS PASSED

@@ -1,0 +1,36 @@
+logs: 25; per scenario/N: {('barrier', 1): 5, ('barrier', 2): 5, ('barrier', 4): 5, ('coherence_s1', 3): 5, ('contention_s3', 4): 5}
+missing values in raw logs: 0
+audit self-check: 3 injected faults detected (grant before ACK, false cache hit, duplicate ACK)
+invariant audit: 25/25 logs without violations
+invalidations without ACK (resolved by BYE): {'contention_s3_N4_rep1.csv': 2, 'contention_s3_N4_rep2.csv': 2, 'contention_s3_N4_rep3.csv': 1, 'contention_s3_N4_rep4.csv': 1, 'contention_s3_N4_rep5.csv': 2}
+barrier (us, per-run median, mean+-sd over runs):
+  N=1.0: first->release 3.9+-0.8 [3.5,5.4]  last->release 3.91+-0.84  p95 pooled 5.8  session 10.3+-1.0 ms
+  N=2.0: first->release 25.8+-7.0 [19.2,34.9]  last->release 3.44+-0.55  p95 pooled 119.8  session 13.2+-0.9 ms
+  N=4.0: first->release 60.2+-13.5 [42.4,75.5]  last->release 3.15+-0.10  p95 pooled 189.2  session 19.2+-0.8 ms
+grant latency acquire->grant (us; per-run median mean+-sd; data fraction):
+  barrier N=1 READ: n=250 (50.0/run) med 4.2+-0.9 [3.6,5.6] p5-p95 3.5-5.8 data 0.000 inv/grant 0.00
+  barrier N=1 WRITE, no inv.: n=250 (50.0/run) med 4.2+-0.9 [3.5,5.6] p5-p95 3.5-6.0 data 0.020 inv/grant 0.00
+  barrier N=2 READ: n=500 (100.0/run) med 4.2+-0.6 [3.6,5.2] p5-p95 3.0-6.2 data 0.500 inv/grant 0.00
+  barrier N=2 WRITE, no inv.: n=5 (1.0/run) med 6.0+-1.8 [3.6,7.6] p5-p95 3.8-7.5 data 1.000 inv/grant 0.00
+  barrier N=2 WRITE, >=1 inv.: n=245 (49.0/run) med 30.9+-2.1 [27.7,33.0] p5-p95 26.3-39.4 data 0.000 inv/grant 1.00
+  barrier N=4 READ: n=1000 (200.0/run) med 4.4+-0.3 [3.9,4.8] p5-p95 3.2-7.1 data 0.750 inv/grant 0.00
+  barrier N=4 WRITE, no inv.: n=5 (1.0/run) med 5.1+-1.8 [3.8,8.1] p5-p95 3.9-7.6 data 1.000 inv/grant 0.00
+  barrier N=4 WRITE, >=1 inv.: n=245 (49.0/run) med 60.2+-4.5 [56.2,67.3] p5-p95 48.6-98.8 data 0.000 inv/grant 3.00
+  coherence_s1 N=3 READ: n=30 (6.0/run) med 4.0+-0.5 [3.3,4.6] p5-p95 2.8-6.1 data 0.667 inv/grant 0.00
+  coherence_s1 N=3 WRITE, no inv.: n=5 (1.0/run) med 9.2+-1.5 [7.3,10.7] p5-p95 7.5-10.5 data 1.000 inv/grant 0.00
+  coherence_s1 N=3 WRITE, >=1 inv.: n=5 (1.0/run) med 61.8+-20.5 [41.1,94.3] p5-p95 43.2-89.0 data 0.000 inv/grant 2.00
+  contention_s3 N=4 READ: n=1010 (202.0/run) med 114.7+-4.0 [109.7,119.7] p5-p95 6.5-224.7 data 0.955 inv/grant 0.00
+  contention_s3 N=4 WRITE, no inv.: n=12 (2.4/run) med 6.3+-0.7 [5.4,7.2] p5-p95 3.0-9.9 data 0.917 inv/grant 0.00
+  contention_s3 N=4 WRITE, >=1 inv.: n=1988 (397.6/run) med 114.8+-6.9 [106.1,125.1] p5-p95 32.7-222.8 data 0.997 inv/grant 1.48
+contention invalidations per WRITE grant: {0: 12, 1: 1121, 2: 788, 3: 79} mean per run {'mean': 1.467, 'sd': 0.006, 'n': 5, 'min': 1.46, 'max': 1.472}
+traffic per run (mean, sd over 5 runs):
+  barrier N=1: msgs 593+-0.0 header 11.6 KiB payload 207.3 KiB page transfers 51.0+-0.0 inval 0.0+-0.0  page share of bytes 0.932
+  barrier N=2: msgs 1084+-0.0 header 21.2 KiB payload 409.6 KiB page transfers 101.0+-0.0 inval 49.0+-0.0  page share of bytes 0.938
+  barrier N=4: msgs 2066+-0.0 header 40.4 KiB payload 814.4 KiB page transfers 201.0+-0.0 inval 147.0+-0.0  page share of bytes 0.941
+  coherence_s1 N=3: msgs 39+-0.0 header 0.8 KiB payload 28.2 KiB page transfers 7.0+-0.0 inval 2.0+-0.0  page share of bytes 0.968
+  contention_s3 N=4: msgs 3390+-4.8 header 66.2 KiB payload 3975.5 KiB page transfers 991.6+-2.3 inval 586.8+-2.3  page share of bytes 0.981
+s1 WRITE with 2 invalidations: [41.1, 67.8, 94.3, 51.4, 54.5] us; WRITE without: [7.9, 7.4, 10.7, 10.0, 10.1] us
+s1 READ->WRITE transitions: [(1, True, np.float64(2.4)), (2, True, np.float64(3.3)), (3, True, np.float64(3.7)), (4, True, np.float64(3.2)), (5, True, np.float64(3.2))]
+session time (ms): {'session_ms_coherence_s1_N3': 0.85, 'session_ms_contention_s3_N4': 32.28}
+fraction of t_ns that are whole microseconds: 0.0010 (ns-resolution clock)
+other files in results/: ['.gitkeep', 'environment.txt', 'manager.csv', 'test_results.log']

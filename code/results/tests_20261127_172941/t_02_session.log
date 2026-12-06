@@ -1,0 +1,1 @@
+FAIL: DSM_init args '127.0.0.1 9 5 0': got '127', want '1'

@@ -1,0 +1,3 @@
+run_id,component,seq,t_ns,node_id,request_id,page_id,event,detail
+0006aee8a991211a,manager,1,125331028235676,-1,0,0,listening,port=40217 nodes=2 pages=4
+0006aee8a991211a,manager,2,125341032092079,-1,0,0,abort,registration timeout

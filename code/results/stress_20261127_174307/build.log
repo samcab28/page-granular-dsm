@@ -1,0 +1,7 @@
+make: No se hace nada para 'all'.
+make: 'bin/t_01_transport' está actualizado.
+make: 'bin/t_02_session' está actualizado.
+make: 'bin/t_03_coherence' está actualizado.
+make: 'bin/t_03_dir' está actualizado.
+make: 'bin/t_04_bar' está actualizado.
+make: 'bin/t_04_barrier' está actualizado.

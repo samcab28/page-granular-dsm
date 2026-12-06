@@ -1,0 +1,79 @@
+============================================================
+ PROJECT 3 - AUTOMATED TEST SUITE
+============================================================
+Date: vie 27 nov 17:55:38 CST 2026
+Project: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code
+Timeout: 600 seconds per test
+Logs: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/tests_20261127_175538
+
+[1/3] Cleaning project...
+rm -rf bin
+
+[2/3] Compiling project and test binaries...
+mkdir -p bin
+mkdir -p bin/obj
+for f in src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c; do cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -c $f -o bin/obj/$(basename $f .c).o || exit 1; done
+ar rcs bin/libdsm.a bin/obj/*.o
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude src/manager.c bin/libdsm.a -o bin/dsm_manager -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_01_transport.c bin/libdsm.a -o bin/t_01_transport -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_02_session.c bin/libdsm.a -o bin/t_02_session -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_03_coherence.c bin/libdsm.a -o bin/t_03_coherence -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_03_dir.c bin/libdsm.a -o bin/t_03_dir -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_04_bar.c bin/libdsm.a -o bin/t_04_bar -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_04_barrier.c bin/libdsm.a -o bin/t_04_barrier -pthread
+
+[3/3] Running test scripts...
+
+------------------------------------------------------------
+Running: t_00_build.sh
+------------------------------------------------------------
+[PASS] t_00_build.sh (0s)
+
+------------------------------------------------------------
+Running: t_01_transport.sh
+------------------------------------------------------------
+[PASS] t_01_transport.sh (1s)
+
+------------------------------------------------------------
+Running: t_02_session.sh
+------------------------------------------------------------
+t_02_session OK
+[PASS] t_02_session.sh (0s)
+
+------------------------------------------------------------
+Running: t_03_coherence.sh
+------------------------------------------------------------
+t_03_coherence s1 OK
+t_03_coherence s3 OK
+t_03_coherence misuse OK
+t_03_coherence OK
+[PASS] t_03_coherence.sh (0s)
+
+------------------------------------------------------------
+Running: t_03_dir.sh
+------------------------------------------------------------
+t_03_dir OK (106327 grants, 53489 writes in randomized runs)
+[PASS] t_03_dir.sh (0s)
+
+------------------------------------------------------------
+Running: t_04_barrier.sh
+------------------------------------------------------------
+t_04_barrier OK
+[PASS] t_04_barrier.sh (0s)
+
+------------------------------------------------------------
+Running: t_04_bar.sh
+------------------------------------------------------------
+t_04_bar OK
+[PASS] t_04_bar.sh (0s)
+
+============================================================
+ TEST RESULTS
+============================================================
+Total tests : 7
+Passed      : 7
+Failed      : 0
+Duration    : 3 seconds
+Logs        : /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/tests_20261127_175538
+
+RESULT: ALL TESTS PASSED

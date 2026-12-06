@@ -1,0 +1,66 @@
+sh scripts/docker_test.sh
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 101B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/gcc:13
+#2 DONE 1.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 73B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 2.68kB done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/gcc:13@sha256:6b7aa27743857764f28ca2b8f85f197268f9e50dbd72da08da2e427c1dd2273b
+#5 resolve docker.io/library/gcc:13@sha256:6b7aa27743857764f28ca2b8f85f197268f9e50dbd72da08da2e427c1dd2273b 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] WORKDIR /app
+#6 CACHED
+
+#7 [3/3] COPY . .
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:8cc8675fe1900b7153ba900c54f764f546e9753d0a1ae02170a7b263077c1012 done
+#8 exporting config sha256:5af00949c68bf7afd6b9b162d263481b1df748a13fcdb56e5b646a7be616addc done
+#8 exporting attestation manifest sha256:cfa9f9a5e137b596f326299763f6640c547d763fd76bb1fd1eb05dbe9259af4e 0.0s done
+#8 exporting manifest list sha256:e085a39658a3bf09ad750452109c5eaf8461cdda9e170e653f75582a1b9cf449 0.0s done
+#8 naming to docker.io/library/soa-p3:latest done
+#8 unpacking to docker.io/library/soa-p3:latest done
+#8 DONE 0.1s
+rm -rf bin
+mkdir -p bin
+mkdir -p bin/obj
+for f in src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c; do cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -c $f -o bin/obj/$(basename $f .c).o || exit 1; done
+ar rcs bin/libdsm.a bin/obj/*.o
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude src/manager.c bin/libdsm.a -o bin/dsm_manager -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_01_transport.c bin/libdsm.a -o bin/t_01_transport -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_02_session.c bin/libdsm.a -o bin/t_02_session -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_03_coherence.c bin/libdsm.a -o bin/t_03_coherence -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_03_dir.c bin/libdsm.a -o bin/t_03_dir -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_04_bar.c bin/libdsm.a -o bin/t_04_bar -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_04_barrier.c bin/libdsm.a -o bin/t_04_barrier -pthread
+TEST_TIMEOUT=300 sh tests/run_tests.sh
+PASS tests/t_00_build.sh
+PASS tests/t_01_transport.sh
+t_02_session OK
+PASS tests/t_02_session.sh
+t_03_coherence s1 OK
+t_03_coherence s3 OK
+t_03_coherence misuse OK
+t_03_coherence OK
+PASS tests/t_03_coherence.sh
+t_03_dir OK (106327 grants, 53489 writes in randomized runs)
+PASS tests/t_03_dir.sh
+t_04_bar OK
+PASS tests/t_04_bar.sh
+t_04_barrier OK
+PASS tests/t_04_barrier.sh
+tests: 7 run, 0 failed

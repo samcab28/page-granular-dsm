@@ -1,0 +1,11 @@
+mkdir -p bin
+mkdir -p bin/obj
+for f in src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c; do cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -c $f -o bin/obj/$(basename $f .c).o || exit 1; done
+ar rcs bin/libdsm.a bin/obj/*.o
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude src/manager.c bin/libdsm.a -o bin/dsm_manager -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_01_transport.c bin/libdsm.a -o bin/t_01_transport -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_02_session.c bin/libdsm.a -o bin/t_02_session -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_03_coherence.c bin/libdsm.a -o bin/t_03_coherence -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_03_dir.c bin/libdsm.a -o bin/t_03_dir -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_04_bar.c bin/libdsm.a -o bin/t_04_bar -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_04_barrier.c bin/libdsm.a -o bin/t_04_barrier -pthread

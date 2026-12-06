@@ -1,0 +1,1701 @@
+============================================================
+ PROJECT 3 - FULL VALIDATION SUITE
+============================================================
+Date: vie 27 nov 17:55:38 CST 2026
+Project: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code
+Stress iterations: 100
+Timeout: 600 seconds per test
+Logs: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/full_validation_20261127_175538
+
+
+============================================================
+ STAGE: 01_functional
+============================================================
+============================================================
+ PROJECT 3 - AUTOMATED TEST SUITE
+============================================================
+Date: vie 27 nov 17:55:38 CST 2026
+Project: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code
+Timeout: 600 seconds per test
+Logs: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/tests_20261127_175538
+
+[1/3] Cleaning project...
+rm -rf bin
+
+[2/3] Compiling project and test binaries...
+mkdir -p bin
+mkdir -p bin/obj
+for f in src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c; do cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -c $f -o bin/obj/$(basename $f .c).o || exit 1; done
+ar rcs bin/libdsm.a bin/obj/*.o
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude src/manager.c bin/libdsm.a -o bin/dsm_manager -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_01_transport.c bin/libdsm.a -o bin/t_01_transport -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_02_session.c bin/libdsm.a -o bin/t_02_session -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_03_coherence.c bin/libdsm.a -o bin/t_03_coherence -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_03_dir.c bin/libdsm.a -o bin/t_03_dir -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_04_bar.c bin/libdsm.a -o bin/t_04_bar -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_04_barrier.c bin/libdsm.a -o bin/t_04_barrier -pthread
+
+[3/3] Running test scripts...
+
+------------------------------------------------------------
+Running: t_00_build.sh
+------------------------------------------------------------
+[PASS] t_00_build.sh (0s)
+
+------------------------------------------------------------
+Running: t_01_transport.sh
+------------------------------------------------------------
+[PASS] t_01_transport.sh (1s)
+
+------------------------------------------------------------
+Running: t_02_session.sh
+------------------------------------------------------------
+t_02_session OK
+[PASS] t_02_session.sh (0s)
+
+------------------------------------------------------------
+Running: t_03_coherence.sh
+------------------------------------------------------------
+t_03_coherence s1 OK
+t_03_coherence s3 OK
+t_03_coherence misuse OK
+t_03_coherence OK
+[PASS] t_03_coherence.sh (0s)
+
+------------------------------------------------------------
+Running: t_03_dir.sh
+------------------------------------------------------------
+t_03_dir OK (106327 grants, 53489 writes in randomized runs)
+[PASS] t_03_dir.sh (0s)
+
+------------------------------------------------------------
+Running: t_04_barrier.sh
+------------------------------------------------------------
+t_04_barrier OK
+[PASS] t_04_barrier.sh (0s)
+
+------------------------------------------------------------
+Running: t_04_bar.sh
+------------------------------------------------------------
+t_04_bar OK
+[PASS] t_04_bar.sh (0s)
+
+============================================================
+ TEST RESULTS
+============================================================
+Total tests : 7
+Passed      : 7
+Failed      : 0
+Duration    : 3 seconds
+Logs        : /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/tests_20261127_175538
+
+RESULT: ALL TESTS PASSED
+
+[PASS] 01_functional
+Exit code: 0
+Duration: 3 seconds
+
+============================================================
+ STAGE: 02_asan_ubsan
+============================================================
+============================================================
+ PROJECT 3 - ASAN AND UBSAN TEST SUITE
+============================================================
+Date: vie 27 nov 17:55:41 CST 2026
+Project: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code
+Timeout: 600 seconds
+ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+Logs: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/asan_20261127_175541
+
+[1/2] Compiling ASan and UBSan binaries...
+mkdir -p bin/asan
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -fsanitize=address,undefined -fno-omit-frame-pointer src/manager.c src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c -o bin/asan/dsm_manager -pthread
+for t in tests/t_01_transport.c tests/t_02_session.c tests/t_03_coherence.c tests/t_03_dir.c tests/t_04_bar.c tests/t_04_barrier.c; do cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -fsanitize=address,undefined -fno-omit-frame-pointer $t src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c -o bin/asan/$(basename $t .c) -pthread || exit 1; done
+
+[2/2] Running ASan and UBSan tests...
+
+------------------------------------------------------------
+Running: t_01_transport
+------------------------------------------------------------
+Testing DSM_IO_CHUNK=
+t_01_transport OK
+Testing DSM_IO_CHUNK=1
+t_01_transport OK
+Testing DSM_IO_CHUNK=2
+t_01_transport OK
+Testing DSM_IO_CHUNK=3
+t_01_transport OK
+Testing DSM_IO_CHUNK=4
+t_01_transport OK
+Testing DSM_IO_CHUNK=5
+t_01_transport OK
+Testing DSM_IO_CHUNK=6
+t_01_transport OK
+Testing DSM_IO_CHUNK=7
+t_01_transport OK
+[PASS] t_01_transport (1s)
+
+------------------------------------------------------------
+Running: t_02_session
+------------------------------------------------------------
+DSM_init: rejected: duplicate node id
+t_02_session OK
+[PASS] t_02_session (1s)
+
+------------------------------------------------------------
+Running: t_03_coherence
+------------------------------------------------------------
+t_03_coherence s1 OK
+t_03_coherence s3 OK
+t_03_coherence misuse OK
+t_03_coherence OK
+[PASS] t_03_coherence (0s)
+
+------------------------------------------------------------
+Running: t_03_dir
+------------------------------------------------------------
+t_03_dir OK (106327 grants, 53489 writes in randomized runs)
+[PASS] t_03_dir (0s)
+
+------------------------------------------------------------
+Running: t_04_barrier
+------------------------------------------------------------
+t_04_barrier OK
+[PASS] t_04_barrier (0s)
+
+------------------------------------------------------------
+Running: t_04_bar
+------------------------------------------------------------
+t_04_bar OK
+[PASS] t_04_bar (0s)
+
+============================================================
+ ASAN AND UBSAN TEST RESULTS
+============================================================
+Total tests : 6
+Passed      : 6
+Failed      : 0
+Duration    : 16 seconds
+Logs        : /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/asan_20261127_175541
+
+RESULT: ALL SANITIZER TESTS PASSED
+
+[PASS] 02_asan_ubsan
+Exit code: 0
+Duration: 16 seconds
+
+============================================================
+ STAGE: 03_tsan
+============================================================
+============================================================
+ PROJECT 3 - THREADSANITIZER TEST SUITE
+============================================================
+Date: vie 27 nov 17:55:57 CST 2026
+Project: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code
+Timeout: 600 seconds
+Logs: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/tsan_20261127_175557
+
+[1/2] Compiling ThreadSanitizer binaries...
+mkdir -p bin/tsan
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -fsanitize=thread src/manager.c src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c -o bin/tsan/dsm_manager -pthread
+for t in tests/t_01_transport.c tests/t_02_session.c tests/t_03_coherence.c tests/t_03_dir.c tests/t_04_bar.c tests/t_04_barrier.c; do cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -fsanitize=thread $t src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c -o bin/tsan/$(basename $t .c) -pthread || exit 1; done
+
+[2/2] Running ThreadSanitizer tests...
+
+------------------------------------------------------------
+Running: t_01_transport
+------------------------------------------------------------
+Testing DSM_IO_CHUNK=
+t_01_transport OK
+Testing DSM_IO_CHUNK=1
+t_01_transport OK
+Testing DSM_IO_CHUNK=2
+t_01_transport OK
+Testing DSM_IO_CHUNK=3
+t_01_transport OK
+Testing DSM_IO_CHUNK=4
+t_01_transport OK
+Testing DSM_IO_CHUNK=5
+t_01_transport OK
+Testing DSM_IO_CHUNK=6
+t_01_transport OK
+Testing DSM_IO_CHUNK=7
+t_01_transport OK
+[PASS] t_01_transport (1s)
+
+------------------------------------------------------------
+Running: t_02_session
+------------------------------------------------------------
+t_02_session OK
+[PASS] t_02_session (1s)
+
+------------------------------------------------------------
+Running: t_03_coherence
+------------------------------------------------------------
+t_03_coherence s1 OK
+t_03_coherence s3 OK
+t_03_coherence misuse OK
+t_03_coherence OK
+[PASS] t_03_coherence (0s)
+
+------------------------------------------------------------
+Running: t_03_dir
+------------------------------------------------------------
+t_03_dir OK (106327 grants, 53489 writes in randomized runs)
+[PASS] t_03_dir (0s)
+
+------------------------------------------------------------
+Running: t_04_barrier
+------------------------------------------------------------
+t_04_barrier OK
+[PASS] t_04_barrier (2s)
+
+------------------------------------------------------------
+Running: t_04_bar
+------------------------------------------------------------
+t_04_bar OK
+[PASS] t_04_bar (0s)
+
+============================================================
+ THREADSANITIZER TEST RESULTS
+============================================================
+Total tests : 6
+Passed      : 6
+Failed      : 0
+Duration    : 10 seconds
+Logs        : /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/tsan_20261127_175557
+
+RESULT: ALL THREADSANITIZER TESTS PASSED
+
+[PASS] 03_tsan
+Exit code: 0
+Duration: 10 seconds
+
+============================================================
+ STAGE: 04_stress
+============================================================
+============================================================
+ PROJECT 3 - STRESS TEST SUITE
+============================================================
+Date: vie 27 nov 17:56:07 CST 2026
+Project: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code
+Iterations: 100
+Timeout: 600 seconds per test
+Logs: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/stress_20261127_175607
+
+[1/2] Compiling project and test binaries...
+make: No se hace nada para 'all'.
+make: 'bin/t_01_transport' está actualizado.
+make: 'bin/t_02_session' está actualizado.
+make: 'bin/t_03_coherence' está actualizado.
+make: 'bin/t_03_dir' está actualizado.
+make: 'bin/t_04_bar' está actualizado.
+make: 'bin/t_04_barrier' está actualizado.
+
+[2/2] Running stress tests...
+
+============================================================
+ ITERATION 1 / 100
+============================================================
+[PASS] t_01_transport.sh         567 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         147 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 6
+Accumulated failed: 0
+
+============================================================
+ ITERATION 2 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               48 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 12
+Accumulated failed: 0
+
+============================================================
+ ITERATION 3 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           362 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               3 ms
+
+Accumulated passed: 18
+Accumulated failed: 0
+
+============================================================
+ ITERATION 4 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 24
+Accumulated failed: 0
+
+============================================================
+ ITERATION 5 / 100
+============================================================
+[PASS] t_01_transport.sh         573 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           82 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 30
+Accumulated failed: 0
+
+============================================================
+ ITERATION 6 / 100
+============================================================
+[PASS] t_01_transport.sh         568 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           78 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 36
+Accumulated failed: 0
+
+============================================================
+ ITERATION 7 / 100
+============================================================
+[PASS] t_01_transport.sh         571 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 42
+Accumulated failed: 0
+
+============================================================
+ ITERATION 8 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 48
+Accumulated failed: 0
+
+============================================================
+ ITERATION 9 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 54
+Accumulated failed: 0
+
+============================================================
+ ITERATION 10 / 100
+============================================================
+[PASS] t_01_transport.sh         571 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         145 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           83 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 60
+Accumulated failed: 0
+
+============================================================
+ ITERATION 11 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         145 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 66
+Accumulated failed: 0
+
+============================================================
+ ITERATION 12 / 100
+============================================================
+[PASS] t_01_transport.sh         572 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 72
+Accumulated failed: 0
+
+============================================================
+ ITERATION 13 / 100
+============================================================
+[PASS] t_01_transport.sh         576 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           83 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 78
+Accumulated failed: 0
+
+============================================================
+ ITERATION 14 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         154 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 84
+Accumulated failed: 0
+
+============================================================
+ ITERATION 15 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           82 ms
+[PASS] t_04_bar.sh               3 ms
+
+Accumulated passed: 90
+Accumulated failed: 0
+
+============================================================
+ ITERATION 16 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 96
+Accumulated failed: 0
+
+============================================================
+ ITERATION 17 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 102
+Accumulated failed: 0
+
+============================================================
+ ITERATION 18 / 100
+============================================================
+[PASS] t_01_transport.sh         571 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         145 ms
+[PASS] t_03_dir.sh               43 ms
+[PASS] t_04_barrier.sh           77 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 108
+Accumulated failed: 0
+
+============================================================
+ ITERATION 19 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 114
+Accumulated failed: 0
+
+============================================================
+ ITERATION 20 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 120
+Accumulated failed: 0
+
+============================================================
+ ITERATION 21 / 100
+============================================================
+[PASS] t_01_transport.sh         571 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 126
+Accumulated failed: 0
+
+============================================================
+ ITERATION 22 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         141 ms
+[PASS] t_03_dir.sh               48 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               3 ms
+
+Accumulated passed: 132
+Accumulated failed: 0
+
+============================================================
+ ITERATION 23 / 100
+============================================================
+[PASS] t_01_transport.sh         574 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 138
+Accumulated failed: 0
+
+============================================================
+ ITERATION 24 / 100
+============================================================
+[PASS] t_01_transport.sh         577 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               3 ms
+
+Accumulated passed: 144
+Accumulated failed: 0
+
+============================================================
+ ITERATION 25 / 100
+============================================================
+[PASS] t_01_transport.sh         571 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         145 ms
+[PASS] t_03_dir.sh               43 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 150
+Accumulated failed: 0
+
+============================================================
+ ITERATION 26 / 100
+============================================================
+[PASS] t_01_transport.sh         589 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         145 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 156
+Accumulated failed: 0
+
+============================================================
+ ITERATION 27 / 100
+============================================================
+[PASS] t_01_transport.sh         571 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 162
+Accumulated failed: 0
+
+============================================================
+ ITERATION 28 / 100
+============================================================
+[PASS] t_01_transport.sh         572 ms
+[PASS] t_02_session.sh           362 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 168
+Accumulated failed: 0
+
+============================================================
+ ITERATION 29 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               50 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 174
+Accumulated failed: 0
+
+============================================================
+ ITERATION 30 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           362 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               48 ms
+[PASS] t_04_barrier.sh           82 ms
+[PASS] t_04_bar.sh               3 ms
+
+Accumulated passed: 180
+Accumulated failed: 0
+
+============================================================
+ ITERATION 31 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 186
+Accumulated failed: 0
+
+============================================================
+ ITERATION 32 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           82 ms
+[PASS] t_04_bar.sh               3 ms
+
+Accumulated passed: 192
+Accumulated failed: 0
+
+============================================================
+ ITERATION 33 / 100
+============================================================
+[PASS] t_01_transport.sh         578 ms
+[PASS] t_02_session.sh           362 ms
+[PASS] t_03_coherence.sh         146 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           82 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 198
+Accumulated failed: 0
+
+============================================================
+ ITERATION 34 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 204
+Accumulated failed: 0
+
+============================================================
+ ITERATION 35 / 100
+============================================================
+[PASS] t_01_transport.sh         568 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 210
+Accumulated failed: 0
+
+============================================================
+ ITERATION 36 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 216
+Accumulated failed: 0
+
+============================================================
+ ITERATION 37 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         141 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 222
+Accumulated failed: 0
+
+============================================================
+ ITERATION 38 / 100
+============================================================
+[PASS] t_01_transport.sh         572 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 228
+Accumulated failed: 0
+
+============================================================
+ ITERATION 39 / 100
+============================================================
+[PASS] t_01_transport.sh         571 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         148 ms
+[PASS] t_03_dir.sh               43 ms
+[PASS] t_04_barrier.sh           83 ms
+[PASS] t_04_bar.sh               3 ms
+
+Accumulated passed: 234
+Accumulated failed: 0
+
+============================================================
+ ITERATION 40 / 100
+============================================================
+[PASS] t_01_transport.sh         574 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               45 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 240
+Accumulated failed: 0
+
+============================================================
+ ITERATION 41 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         141 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 246
+Accumulated failed: 0
+
+============================================================
+ ITERATION 42 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           362 ms
+[PASS] t_03_coherence.sh         151 ms
+[PASS] t_03_dir.sh               48 ms
+[PASS] t_04_barrier.sh           87 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 252
+Accumulated failed: 0
+
+============================================================
+ ITERATION 43 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               3 ms
+
+Accumulated passed: 258
+Accumulated failed: 0
+
+============================================================
+ ITERATION 44 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           362 ms
+[PASS] t_03_coherence.sh         147 ms
+[PASS] t_03_dir.sh               48 ms
+[PASS] t_04_barrier.sh           84 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 264
+Accumulated failed: 0
+
+============================================================
+ ITERATION 45 / 100
+============================================================
+[PASS] t_01_transport.sh         571 ms
+[PASS] t_02_session.sh           363 ms
+[PASS] t_03_coherence.sh         148 ms
+[PASS] t_03_dir.sh               48 ms
+[PASS] t_04_barrier.sh           84 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 270
+Accumulated failed: 0
+
+============================================================
+ ITERATION 46 / 100
+============================================================
+[PASS] t_01_transport.sh         574 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               48 ms
+[PASS] t_04_barrier.sh           84 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 276
+Accumulated failed: 0
+
+============================================================
+ ITERATION 47 / 100
+============================================================
+[PASS] t_01_transport.sh         571 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           83 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 282
+Accumulated failed: 0
+
+============================================================
+ ITERATION 48 / 100
+============================================================
+[PASS] t_01_transport.sh         574 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         152 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           85 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 288
+Accumulated failed: 0
+
+============================================================
+ ITERATION 49 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         150 ms
+[PASS] t_03_dir.sh               45 ms
+[PASS] t_04_barrier.sh           82 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 294
+Accumulated failed: 0
+
+============================================================
+ ITERATION 50 / 100
+============================================================
+[PASS] t_01_transport.sh         572 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         146 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           78 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 300
+Accumulated failed: 0
+
+============================================================
+ ITERATION 51 / 100
+============================================================
+[PASS] t_01_transport.sh         568 ms
+[PASS] t_02_session.sh           363 ms
+[PASS] t_03_coherence.sh         147 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           84 ms
+[PASS] t_04_bar.sh               3 ms
+
+Accumulated passed: 306
+Accumulated failed: 0
+
+============================================================
+ ITERATION 52 / 100
+============================================================
+[PASS] t_01_transport.sh         573 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         147 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           86 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 312
+Accumulated failed: 0
+
+============================================================
+ ITERATION 53 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           82 ms
+[PASS] t_04_bar.sh               3 ms
+
+Accumulated passed: 318
+Accumulated failed: 0
+
+============================================================
+ ITERATION 54 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         139 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 324
+Accumulated failed: 0
+
+============================================================
+ ITERATION 55 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 330
+Accumulated failed: 0
+
+============================================================
+ ITERATION 56 / 100
+============================================================
+[PASS] t_01_transport.sh         568 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               43 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 336
+Accumulated failed: 0
+
+============================================================
+ ITERATION 57 / 100
+============================================================
+[PASS] t_01_transport.sh         571 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           78 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 342
+Accumulated failed: 0
+
+============================================================
+ ITERATION 58 / 100
+============================================================
+[PASS] t_01_transport.sh         571 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               43 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               3 ms
+
+Accumulated passed: 348
+Accumulated failed: 0
+
+============================================================
+ ITERATION 59 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         141 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 354
+Accumulated failed: 0
+
+============================================================
+ ITERATION 60 / 100
+============================================================
+[PASS] t_01_transport.sh         568 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               48 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 360
+Accumulated failed: 0
+
+============================================================
+ ITERATION 61 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           82 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 366
+Accumulated failed: 0
+
+============================================================
+ ITERATION 62 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           82 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 372
+Accumulated failed: 0
+
+============================================================
+ ITERATION 63 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               43 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 378
+Accumulated failed: 0
+
+============================================================
+ ITERATION 64 / 100
+============================================================
+[PASS] t_01_transport.sh         573 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 384
+Accumulated failed: 0
+
+============================================================
+ ITERATION 65 / 100
+============================================================
+[PASS] t_01_transport.sh         620 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 390
+Accumulated failed: 0
+
+============================================================
+ ITERATION 66 / 100
+============================================================
+[PASS] t_01_transport.sh         568 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               43 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 396
+Accumulated failed: 0
+
+============================================================
+ ITERATION 67 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 402
+Accumulated failed: 0
+
+============================================================
+ ITERATION 68 / 100
+============================================================
+[PASS] t_01_transport.sh         568 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         147 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 408
+Accumulated failed: 0
+
+============================================================
+ ITERATION 69 / 100
+============================================================
+[PASS] t_01_transport.sh         571 ms
+[PASS] t_02_session.sh           362 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 414
+Accumulated failed: 0
+
+============================================================
+ ITERATION 70 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           82 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 420
+Accumulated failed: 0
+
+============================================================
+ ITERATION 71 / 100
+============================================================
+[PASS] t_01_transport.sh         574 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 426
+Accumulated failed: 0
+
+============================================================
+ ITERATION 72 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         146 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           78 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 432
+Accumulated failed: 0
+
+============================================================
+ ITERATION 73 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 438
+Accumulated failed: 0
+
+============================================================
+ ITERATION 74 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         140 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 444
+Accumulated failed: 0
+
+============================================================
+ ITERATION 75 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               3 ms
+
+Accumulated passed: 450
+Accumulated failed: 0
+
+============================================================
+ ITERATION 76 / 100
+============================================================
+[PASS] t_01_transport.sh         572 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               45 ms
+[PASS] t_04_barrier.sh           83 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 456
+Accumulated failed: 0
+
+============================================================
+ ITERATION 77 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           362 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               43 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 462
+Accumulated failed: 0
+
+============================================================
+ ITERATION 78 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         145 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           78 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 468
+Accumulated failed: 0
+
+============================================================
+ ITERATION 79 / 100
+============================================================
+[PASS] t_01_transport.sh         572 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 474
+Accumulated failed: 0
+
+============================================================
+ ITERATION 80 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 480
+Accumulated failed: 0
+
+============================================================
+ ITERATION 81 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         145 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 486
+Accumulated failed: 0
+
+============================================================
+ ITERATION 82 / 100
+============================================================
+[PASS] t_01_transport.sh         568 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 492
+Accumulated failed: 0
+
+============================================================
+ ITERATION 83 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         146 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 498
+Accumulated failed: 0
+
+============================================================
+ ITERATION 84 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           358 ms
+[PASS] t_03_coherence.sh         140 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 504
+Accumulated failed: 0
+
+============================================================
+ ITERATION 85 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           358 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 510
+Accumulated failed: 0
+
+============================================================
+ ITERATION 86 / 100
+============================================================
+[PASS] t_01_transport.sh         575 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         146 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 516
+Accumulated failed: 0
+
+============================================================
+ ITERATION 87 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         145 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 522
+Accumulated failed: 0
+
+============================================================
+ ITERATION 88 / 100
+============================================================
+[PASS] t_01_transport.sh         571 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           81 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 528
+Accumulated failed: 0
+
+============================================================
+ ITERATION 89 / 100
+============================================================
+[PASS] t_01_transport.sh         572 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           82 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 534
+Accumulated failed: 0
+
+============================================================
+ ITERATION 90 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         145 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           82 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 540
+Accumulated failed: 0
+
+============================================================
+ ITERATION 91 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 546
+Accumulated failed: 0
+
+============================================================
+ ITERATION 92 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           82 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 552
+Accumulated failed: 0
+
+============================================================
+ ITERATION 93 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           78 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 558
+Accumulated failed: 0
+
+============================================================
+ ITERATION 94 / 100
+============================================================
+[PASS] t_01_transport.sh         575 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         146 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 564
+Accumulated failed: 0
+
+============================================================
+ ITERATION 95 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           360 ms
+[PASS] t_03_coherence.sh         137 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           78 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 570
+Accumulated failed: 0
+
+============================================================
+ ITERATION 96 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         141 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 576
+Accumulated failed: 0
+
+============================================================
+ ITERATION 97 / 100
+============================================================
+[PASS] t_01_transport.sh         569 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         144 ms
+[PASS] t_03_dir.sh               43 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 582
+Accumulated failed: 0
+
+============================================================
+ ITERATION 98 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           362 ms
+[PASS] t_03_coherence.sh         143 ms
+[PASS] t_03_dir.sh               47 ms
+[PASS] t_04_barrier.sh           79 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 588
+Accumulated failed: 0
+
+============================================================
+ ITERATION 99 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           359 ms
+[PASS] t_03_coherence.sh         145 ms
+[PASS] t_03_dir.sh               46 ms
+[PASS] t_04_barrier.sh           78 ms
+[PASS] t_04_bar.sh               4 ms
+
+Accumulated passed: 594
+Accumulated failed: 0
+
+============================================================
+ ITERATION 100 / 100
+============================================================
+[PASS] t_01_transport.sh         570 ms
+[PASS] t_02_session.sh           361 ms
+[PASS] t_03_coherence.sh         142 ms
+[PASS] t_03_dir.sh               44 ms
+[PASS] t_04_barrier.sh           80 ms
+[PASS] t_04_bar.sh               3 ms
+
+Accumulated passed: 600
+Accumulated failed: 0
+
+============================================================
+ STRESS TEST RESULTS
+============================================================
+Iterations  : 100
+Total tests : 600
+Passed      : 600
+Failed      : 0
+Duration    : 121 seconds
+CSV report  : /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/stress_20261127_175607/results.csv
+Logs        : /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/stress_20261127_175607
+
+RESULT: ALL STRESS TESTS PASSED
+
+[PASS] 04_stress
+Exit code: 0
+Duration: 121 seconds
+
+============================================================
+ STAGE: 05_docker
+============================================================
+sh scripts/docker_test.sh
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 101B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/gcc:13
+#2 DONE 0.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 73B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/library/gcc:13@sha256:6b7aa27743857764f28ca2b8f85f197268f9e50dbd72da08da2e427c1dd2273b
+#4 resolve docker.io/library/gcc:13@sha256:6b7aa27743857764f28ca2b8f85f197268f9e50dbd72da08da2e427c1dd2273b 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 224.59kB done
+#5 DONE 0.0s
+
+#6 [2/3] WORKDIR /app
+#6 CACHED
+
+#7 [3/3] COPY . .
+#7 DONE 0.1s
+
+#8 exporting to image
+#8 exporting layers 0.1s done
+#8 exporting manifest sha256:fc8b9aea89c79f1f81c68e503e19df54db5371536178b5e27c6d3462a8fe284d done
+#8 exporting config sha256:17ef8296fb586d3e8be85ec8c78d5c24349b4b2fe915c1d6167fdabaecbd0e2a
+#8 exporting config sha256:17ef8296fb586d3e8be85ec8c78d5c24349b4b2fe915c1d6167fdabaecbd0e2a 0.0s done
+#8 exporting attestation manifest sha256:93054097968a661fe9acfe6924152693dbab89545c144bfd08e6d5e6ab50546c 0.0s done
+#8 exporting manifest list sha256:b57e01dd8ba487af61c3409e90697a3bd0d674ebc2da99a6f3eb1e96e1e742b3 0.0s done
+#8 naming to docker.io/library/soa-p3:latest done
+#8 unpacking to docker.io/library/soa-p3:latest 0.0s done
+#8 DONE 0.2s
+rm -rf bin
+mkdir -p bin
+mkdir -p bin/obj
+for f in src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c; do cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -c $f -o bin/obj/$(basename $f .c).o || exit 1; done
+ar rcs bin/libdsm.a bin/obj/*.o
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude src/manager.c bin/libdsm.a -o bin/dsm_manager -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_01_transport.c bin/libdsm.a -o bin/t_01_transport -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_02_session.c bin/libdsm.a -o bin/t_02_session -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_03_coherence.c bin/libdsm.a -o bin/t_03_coherence -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_03_dir.c bin/libdsm.a -o bin/t_03_dir -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_04_bar.c bin/libdsm.a -o bin/t_04_bar -pthread
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude tests/t_04_barrier.c bin/libdsm.a -o bin/t_04_barrier -pthread
+TEST_TIMEOUT=300 sh tests/run_tests.sh
+PASS tests/t_00_build.sh
+PASS tests/t_01_transport.sh
+t_02_session OK
+PASS tests/t_02_session.sh
+t_03_coherence s1 OK
+t_03_coherence s3 OK
+t_03_coherence misuse OK
+t_03_coherence OK
+PASS tests/t_03_coherence.sh
+t_03_dir OK (106327 grants, 53489 writes in randomized runs)
+PASS tests/t_03_dir.sh
+t_04_bar OK
+PASS tests/t_04_bar.sh
+t_04_barrier OK
+PASS tests/t_04_barrier.sh
+tests: 7 run, 0 failed
+
+[PASS] 05_docker
+Exit code: 0
+Duration: 4 seconds
+
+============================================================
+ FULL VALIDATION RESULTS
+============================================================
+Executed stages : 5
+Passed stages   : 5
+Failed stages   : 0
+Skipped stages  : 0
+Duration        : 154 seconds
+CSV report      : /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/full_validation_20261127_175538/validation_results.csv
+Logs            : /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/full_validation_20261127_175538
+
+RESULT: ALL VALIDATION STAGES PASSED

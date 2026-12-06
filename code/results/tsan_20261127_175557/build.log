@@ -1,0 +1,3 @@
+mkdir -p bin/tsan
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -fsanitize=thread src/manager.c src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c -o bin/tsan/dsm_manager -pthread
+for t in tests/t_01_transport.c tests/t_02_session.c tests/t_03_coherence.c tests/t_03_dir.c tests/t_04_bar.c tests/t_04_barrier.c; do cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -fsanitize=thread $t src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c -o bin/tsan/$(basename $t .c) -pthread || exit 1; done

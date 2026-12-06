@@ -1,0 +1,17 @@
+TEST_TIMEOUT=300 sh tests/run_tests.sh
+PASS tests/t_00_build.sh
+PASS tests/t_01_transport.sh
+t_02_session OK
+PASS tests/t_02_session.sh
+t_03_coherence s1 OK
+t_03_coherence s3 OK
+t_03_coherence misuse OK
+t_03_coherence OK
+PASS tests/t_03_coherence.sh
+t_03_dir OK (106327 grants, 53489 writes in randomized runs)
+PASS tests/t_03_dir.sh
+t_04_barrier OK
+PASS tests/t_04_barrier.sh
+t_04_bar OK
+PASS tests/t_04_bar.sh
+tests: 7 run, 0 failed

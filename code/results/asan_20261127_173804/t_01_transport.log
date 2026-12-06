@@ -1,0 +1,16 @@
+Testing DSM_IO_CHUNK=
+t_01_transport OK
+Testing DSM_IO_CHUNK=1
+t_01_transport OK
+Testing DSM_IO_CHUNK=2
+t_01_transport OK
+Testing DSM_IO_CHUNK=3
+t_01_transport OK
+Testing DSM_IO_CHUNK=4
+t_01_transport OK
+Testing DSM_IO_CHUNK=5
+t_01_transport OK
+Testing DSM_IO_CHUNK=6
+t_01_transport OK
+Testing DSM_IO_CHUNK=7
+t_01_transport OK

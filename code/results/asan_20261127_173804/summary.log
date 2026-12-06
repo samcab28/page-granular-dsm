@@ -1,0 +1,82 @@
+============================================================
+ PROJECT 3 - ASAN AND UBSAN TEST SUITE
+============================================================
+Date: vie 27 nov 17:38:04 CST 2026
+Project: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code
+Timeout: 600 seconds
+ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+Logs: /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/asan_20261127_173804
+
+[1/2] Compiling ASan and UBSan binaries...
+mkdir -p bin/asan
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -fsanitize=address,undefined -fno-omit-frame-pointer src/manager.c src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c -o bin/asan/dsm_manager -pthread
+for t in tests/t_01_transport.c tests/t_02_session.c tests/t_03_coherence.c tests/t_03_dir.c tests/t_04_bar.c tests/t_04_barrier.c; do cc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread -O2 -g -Iinclude -fsanitize=address,undefined -fno-omit-frame-pointer $t src/dsm_lib.c src/proto.c src/net.c src/log.c src/page_dir.c src/barrier.c -o bin/asan/$(basename $t .c) -pthread || exit 1; done
+
+[2/2] Running ASan and UBSan tests...
+
+------------------------------------------------------------
+Running: t_01_transport
+------------------------------------------------------------
+Testing DSM_IO_CHUNK=
+t_01_transport OK
+Testing DSM_IO_CHUNK=1
+t_01_transport OK
+Testing DSM_IO_CHUNK=2
+t_01_transport OK
+Testing DSM_IO_CHUNK=3
+t_01_transport OK
+Testing DSM_IO_CHUNK=4
+t_01_transport OK
+Testing DSM_IO_CHUNK=5
+t_01_transport OK
+Testing DSM_IO_CHUNK=6
+t_01_transport OK
+Testing DSM_IO_CHUNK=7
+t_01_transport OK
+[PASS] t_01_transport (1s)
+
+------------------------------------------------------------
+Running: t_02_session
+------------------------------------------------------------
+DSM_init: rejected: duplicate node id
+t_02_session OK
+[PASS] t_02_session (1s)
+
+------------------------------------------------------------
+Running: t_03_coherence
+------------------------------------------------------------
+t_03_coherence s1 OK
+t_03_coherence s3 OK
+t_03_coherence misuse OK
+t_03_coherence OK
+[PASS] t_03_coherence (0s)
+
+------------------------------------------------------------
+Running: t_03_dir
+------------------------------------------------------------
+t_03_dir OK (106327 grants, 53489 writes in randomized runs)
+[PASS] t_03_dir (0s)
+
+------------------------------------------------------------
+Running: t_04_barrier
+------------------------------------------------------------
+t_04_barrier OK
+[PASS] t_04_barrier (0s)
+
+------------------------------------------------------------
+Running: t_04_bar
+------------------------------------------------------------
+t_04_bar OK
+[PASS] t_04_bar (0s)
+
+============================================================
+ ASAN AND UBSAN TEST RESULTS
+============================================================
+Total tests : 6
+Passed      : 6
+Failed      : 0
+Duration    : 15 seconds
+Logs        : /home/andres/Documentos/SOA/SOA-GRUPO-SCT-ACS/proyecto-3/code/results/asan_20261127_173804
+
+RESULT: ALL SANITIZER TESTS PASSED

@@ -1,0 +1,40 @@
+run_id,component,seq,t_ns,node_id,request_id,page_id,event,detail
+0006af0ba1f40fea,manager,1,268569523691043,-1,0,0,listening,port=42093 nodes=3 pages=2
+0006af0ba1f40fea,manager,2,268569525467311,0,1,0,register,registered=1/3
+0006af0ba1f40fea,manager,3,268569525476415,1,1,0,register,registered=2/3
+0006af0ba1f40fea,manager,4,268569525480435,2,1,0,register,registered=3/3
+0006af0ba1f40fea,manager,5,268569525482835,-1,0,0,session_start,nodes=3 pages=2
+0006af0ba1f40fea,manager,6,268569525598941,0,1,0,acquire,mode=W
+0006af0ba1f40fea,manager,7,268569525608998,0,1,0,grant,mode=W ver=0 data=1 writer=0 readers=0 pending=0
+0006af0ba1f40fea,manager,8,268569525688133,0,2,0,release,bytes=4096
+0006af0ba1f40fea,manager,9,268569525694125,0,2,0,publish,ver=1
+0006af0ba1f40fea,manager,10,268569525774165,1,1,0,acquire,mode=R
+0006af0ba1f40fea,manager,11,268569525780067,1,1,0,grant,mode=R ver=1 data=1 writer=-1 readers=1 pending=0
+0006af0ba1f40fea,manager,12,268569525794812,2,1,0,acquire,mode=R
+0006af0ba1f40fea,manager,13,268569525798869,2,1,0,grant,mode=R ver=1 data=1 writer=-1 readers=2 pending=0
+0006af0ba1f40fea,manager,14,268569525838424,2,2,0,release,bytes=0
+0006af0ba1f40fea,manager,15,268569525847892,1,2,0,release,bytes=0
+0006af0ba1f40fea,manager,16,268569525859464,0,3,0,acquire,mode=W
+0006af0ba1f40fea,manager,17,268569525863080,1,3,0,invalidate,for=0 pending=2
+0006af0ba1f40fea,manager,18,268569525875679,2,3,0,invalidate,for=0 pending=2
+0006af0ba1f40fea,manager,19,268569525902689,1,3,0,inv_ack,for=0 len=0
+0006af0ba1f40fea,manager,20,268569525910786,2,3,0,inv_ack,for=0 len=0
+0006af0ba1f40fea,manager,21,268569525913945,0,3,0,grant,mode=W ver=1 data=0 writer=0 readers=0 pending=0
+0006af0ba1f40fea,manager,22,268569525948591,0,4,0,release,bytes=4096
+0006af0ba1f40fea,manager,23,268569525953098,0,4,0,publish,ver=2
+0006af0ba1f40fea,manager,24,268569525984009,0,5,0,bye,
+0006af0ba1f40fea,manager,25,268569526020217,2,3,0,acquire,mode=R
+0006af0ba1f40fea,manager,26,268569526025405,2,3,0,grant,mode=R ver=2 data=1 writer=-1 readers=1 pending=0
+0006af0ba1f40fea,manager,27,268569526040430,1,3,0,acquire,mode=R
+0006af0ba1f40fea,manager,28,268569526043796,1,3,0,grant,mode=R ver=2 data=1 writer=-1 readers=2 pending=0
+0006af0ba1f40fea,manager,29,268569526068835,2,4,0,release,bytes=0
+0006af0ba1f40fea,manager,30,268569526074630,2,5,0,acquire,mode=R
+0006af0ba1f40fea,manager,31,268569526077612,2,5,0,grant,mode=R ver=2 data=0 writer=-1 readers=2 pending=0
+0006af0ba1f40fea,manager,32,268569526090001,1,4,0,release,bytes=0
+0006af0ba1f40fea,manager,33,268569526098682,1,5,0,acquire,mode=R
+0006af0ba1f40fea,manager,34,268569526101954,1,5,0,grant,mode=R ver=2 data=0 writer=-1 readers=2 pending=0
+0006af0ba1f40fea,manager,35,268569526120262,2,6,0,release,bytes=0
+0006af0ba1f40fea,manager,36,268569526125703,2,7,0,bye,
+0006af0ba1f40fea,manager,37,268569526151141,1,6,0,release,bytes=0
+0006af0ba1f40fea,manager,38,268569526157086,1,7,0,bye,
+0006af0ba1f40fea,manager,39,268569526175216,-1,0,0,session_end,all nodes finalized

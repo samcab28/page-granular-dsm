@@ -1,0 +1,455 @@
+% Page-Granular Distributed Shared Memory -- technical report.
+% Compile with pdfLaTeX + BibTeX (or tectonic). Upload main.tex, references.bib, figures/, tables/.
+% figures/*.pdf and tables/*.tex are generated locally by code/figures/generate_figures.py
+% from code/results/raw (Overleaf does not run Python). Diagrams are drawn with TikZ.
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  framerule=0.3pt,
+  rulecolor=\color{black!40},
+  numbers=left,
+  numberstyle=\tiny\color{black!60},
+  numbersep=3pt,
+  xleftmargin=8pt,
+  breaklines=true,
+  showstringspaces=false
+}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\us}{\,\textmu s}
+
+\begin{document}
+
+\title{A Page-Granular Distributed Shared Memory with a Central Directory: Protocol, Verification and Coordinator-Side Measurements}
+
+
+\author{
+\begin{minipage}[t]{0.45\textwidth}
+    \centering
+    \textbf{Samir Cabrera}\\[4pt]
+    \footnotesize
+    School of Computer Engineering\\
+    Costa Rica Institute of Technology (TEC)\\
+    Alajuela, Costa Rica\\
+    scabrera@estudiantec.cr
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \centering
+    \textbf{Andres Chavarria}\\[4pt]
+    \footnotesize
+    School of Computer Engineering\\
+    Costa Rica Institute of Technology (TEC)\\
+    Alajuela, Costa Rica\\
+    a.chavarria.3@estudiantec.cr
+\end{minipage}
+
+}
+\markboth{Page-Granular Distributed Shared Memory}{Cabrera and Chavarria: Page-Granular DSM with a Central Directory}
+
+\maketitle
+
+\begin{abstract}
+We describe the design, implementation and verification of a user-space distributed shared memory (DSM) written in C17 over TCP. A single coordinator process keeps a directory per 4096-byte logical page (committed data, version, active readers, active writer, cached copies and a FIFO of pending requests). Up to four workers access pages through explicit acquire and release calls. The protocol keeps the single-writer/multiple-readers (SWMR) invariant per page, replicates read copies, invalidates every other copy and collects the acknowledgements before it grants exclusive access, and publishes a write before it confirms the release. The coordinator is a single-threaded event loop whose page logic is a pure state machine. We verify it with directed unit tests, a randomized model check (106\,327 grants in one test run), integration tests over loopback TCP, and an audit of the coordinator logs. An independent audit script finds no invariant violation in any of the 25 measured logs and detects three injected faults. On an x86\_64 Linux host over loopback, the coordinator needs about 3--4\us{} to release a barrier once the last node arrives; barrier completion grows to 60\us{} for four nodes because of arrival skew. An exclusive acquire on an idle page costs about 4\us{} without invalidations, 31\us{} with one and 60\us{} with three; under four-node contention every acquire waits about 115\us{}, dominated by queueing. Application workloads and the false-sharing, read-locality and distribution-cost experiments are left as future work; we state this explicitly and do not report numbers for them.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Distributed shared memory, cache coherence, SWMR, invalidation protocol, central directory, TCP, operating systems.
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+\IEEEPARstart{D}{istributed} shared memory presents a set of machines that communicate by messages as if they shared one address space. The classical systems intercept page faults to make remote memory look local: IVY implemented shared virtual memory with page-level invalidation and a manager that tracks page ownership~\cite{li1989memory}, and TreadMarks reduced communication with lazy release consistency and multiple concurrent writers per page~\cite{keleher1994treadmarks}. Transparency hides where the costs are. Every fault becomes a network round trip, and a page is a coarse unit of sharing, so independent variables on one page interfere~\cite{protic1996dsm}.
+
+This project takes the opposite starting point. The programmer calls \code{DSM\_acquire} and \code{DSM\_release} explicitly, in the spirit of systems that bind consistency to synchronization operations~\cite{bershad1993midway}. The protocol, and not the page-fault machinery, becomes the object of study. The design follows four constraints, and our prototype follows them:
+(i) a \emph{central coordinator} decides every grant, so all transitions of a page are totally ordered;
+(ii) the unit of coherence is a \emph{4096-byte logical page}, independent of the operating system's page size;
+(iii) DSM data travel \emph{only over TCP}; no shared mapping, \code{shm\_open} or System~V memory carries them~\cite{man-mmap};
+(iv) when any participant is lost, the session \emph{aborts}; there is no recovery or persistence.
+
+\textbf{Problem.} The system must guarantee, per page, that a reader never observes stale committed data and that a writer has exclusive access, while the coordinator never blocks on one node and workers keep answering invalidations even while their application thread waits.
+
+\textbf{Contributions.}
+(1) A specified wire protocol and per-page coherence protocol with four invariants (Sections~\ref{sec:protocol} and~\ref{sec:invariants}).
+(2) A coordinator whose page logic is a pure function of its state and inputs, which can be tested without a network (Section~\ref{sec:verification}).
+(3) A verification stack: directed and randomized tests of the directory, integration tests over loopback, a log audit in the test suite, and an independent Python audit of all measurement logs with a fault-injection self-check.
+(4) Coordinator-side measurements of barrier cost, acquire latency as a function of the number of invalidated copies, contention, and derived traffic (Section~\ref{sec:eval}), with five repetitions per configuration.
+(5) An explicit account of which planned results are missing from the available data (Section~\ref{sec:limits}).
+
+\textbf{Scope.} Fault recovery, transactional atomicity and transparent access through \code{SIGSEGV} or \code{userfaultfd} are out of scope. The guarantee is defined per acquire/release interval on one page. We do not claim sequential consistency~\cite{lamport1979multiprocess} or TreadMarks-style lazy release consistency.
+
+%=====================================================================
+\section{Background}
+\label{sec:background}
+\textbf{Coherence and SWMR.} A coherence protocol keeps the copies of one memory location consistent. Its usual safety statement is the single-writer/multiple-readers invariant: at any time a location has either one writer or any number of readers, and a read returns the value of the last write~\cite{sorin2011primer}. IVY applied this invariant to virtual-memory pages with an invalidation protocol: before a node writes a page, the copies held by other nodes are invalidated~\cite{li1989memory}. Our protocol has the same structure, but its transitions are triggered by explicit calls instead of page faults.
+
+\textbf{Consistency.} Sequential consistency requires that the result of an execution equals some interleaving of all operations that respects each program's order~\cite{lamport1979multiprocess}. Consistency models used by DSM systems relax this order and make data consistent only at synchronization points. TreadMarks makes modifications visible at lock acquisition (lazy release consistency)~\cite{keleher1994treadmarks}. Midway's entry consistency makes data consistent when a processor acquires the synchronization object that guards it~\cite{bershad1993midway}. Our contract is narrower than both: the acquire of a page \emph{is} the synchronization object, a page is the only unit of guarded data, and nothing is promised outside an acquire/release interval.
+
+\textbf{Granularity and false sharing.} When the unit of coherence is larger than the data a node uses, logically independent variables on the same unit cause invalidations and transfers that carry no useful information. This effect, false sharing, is a well-known cost of page-based DSM~\cite{protic1996dsm}.
+
+%=====================================================================
+\section{System Architecture}
+\label{sec:arch}
+Fig.~\ref{fig:arch} shows the processes. The coordinator \code{dsm\_manager} is one process. Each worker links the DSM library (\code{libdsm.a}) and owns a private cache of the pages it has used. Workers talk only to the coordinator; the coordinator never relays bytes between workers without keeping the committed copy itself.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=3pt},
+  >=Stealth]
+  \node[box, minimum width=2.9cm, minimum height=2.7cm] (m) at (0,0)
+    {\textbf{dsm\_manager}\\[2pt] one thread, \code{poll()}\\ per-connection frame buffer\\[2pt]
+     page directory\\ (data, version, readers,\\ writer, copies, FIFO)\\[2pt] barrier table\\ CSV event log};
+  \foreach \i/\y in {0/1.55, 1/0, 2/-1.55} {
+    \node[box, minimum width=2.7cm, minimum height=1.15cm] (w\i) at (5.0,\y)
+      {\textbf{worker \i}\\ app thread + DSM library\\ receiver thread, page cache};
+    \draw[<->] (m.east |- w\i.west) -- (w\i.west);
+  }
+  \node[font=\tiny, fill=white, inner sep=1pt] at (2.55,0.1) {TCP};
+\end{tikzpicture}
+\caption{Process architecture. All DSM data and control messages travel over TCP; workers never talk to each other. Up to four workers are supported.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Coordinator}
+The coordinator is a single thread blocked in \code{poll()}. Each connection has an incremental frame reader, so a peer that sends one byte at a time cannot stall the loop. Handling a request never waits for another node. A WRITE that needs invalidations records the work in the page's state, emits the \textsc{invalidate} messages and returns to \code{poll()}; the \textsc{inv\_ack} messages that complete it arrive later as ordinary input. This is how the design meets the requirement that waiting for an ACK or a release must not block the reception of the messages that resolve it. Because requests for different pages touch different directory entries, they progress independently.
+
+The session starts only when the $N$ expected workers ($1 \le N \le 4$, unique ids $0..N{-}1$) have registered. A duplicate id, an id out of range, a wrong node count, a malformed first message and any connection after the session started are rejected with an explicit error. The registration window has a configurable timeout (10\,s by default).
+
+\subsection{Worker library}
+Each worker has one application thread, which calls the API, and one internal receiver thread, which is the only reader of the socket. The receiver completes the pending operation when its reply arrives, and it answers invalidations at once, even while the application thread waits inside \code{DSM\_acquire} or \code{DSM\_barrier}. Two locks are used: \code{mu} protects the cache metadata and the pending operation, and \code{send\_mu} serializes whole frames on the socket. The application waits on a condition variable whose predicate is ``the pending operation is done or the session failed''. No lock is held while waiting for a reply, and \code{send\_mu} is never acquired while \code{mu} is held, so the receiver can always make progress. The protocol path contains no polling loop and no \code{sleep}.
+
+%=====================================================================
+\section{Programming Interface and Contract}
+\label{sec:api}
+Table~\ref{tab:api} lists the operations. Each worker has a single application thread, may hold at most one page, may not nest acquisitions and may not enter a barrier while it holds a page.
+
+\begin{table}[t]
+\caption{Library interface. Calls return a pointer, a context or 0 on success, and \code{NULL} or $-1$ with \code{errno} set on error.}
+\label{tab:api}
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.95cm}p{5.3cm}@{}}
+\toprule
+Operation & Contract \\
+\midrule
+\code{DSM\_init(host, port, nodes, nid)} & Connects, validates the session and waits until all $N$ workers have registered. \\
+\code{DSM\_acquire(ctx, page, mode)} & READ or WRITE. Blocks until the access is authorized \emph{and} the local copy is current. Always asks the coordinator: an equal version avoids the transfer, never the request. Returns a pointer to the library-owned local page. \\
+\code{DSM\_release(ctx, page)} & WRITE: sends the whole page and waits until the coordinator confirms publication. READ: records the end of the read. \\
+\code{DSM\_barrier(ctx, id)} & Reusable collective barrier keyed by (id, generation). Requires that no page is held. \\
+\code{DSM\_finalize(ctx)} & Leaves the session and frees the socket, memory and receiver thread. Refused with \code{EBUSY} while a page is held. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Memory ownership.} The pointer returned by \code{DSM\_acquire} belongs to the library. It may be dereferenced only between acquire and the matching release, and in READ mode it must not be written. The library rejects the misuses it can detect: a page id out of range, an invalid mode, release without acquire, release of another page, a nested acquire, a barrier with a page held and finalize with a page held. Misuse of a retained pointer after release is not detected; the design does not require hardware protection.
+
+\textbf{Active permission versus retained copy.} After a release, the worker's cache may still contain a valid copy of the page. That copy is \emph{revocable} and does not authorize any access; only an active acquire does. The copy becomes unusable when the coordinator invalidates it, and the worker drops it \emph{before} it sends the acknowledgement.
+
+\textbf{Exclusivity and atomicity.} A correct increment holds WRITE access over the whole read-modify-write:
+\begin{lstlisting}[numbers=none,xleftmargin=2pt]
+uint64_t *c = DSM_acquire(ctx, 0, DSM_WRITE);
+if (!c) return EXIT_FAILURE;
+*c = *c + 1;
+if (DSM_release(ctx, 0) != 0) return EXIT_FAILURE;
+\end{lstlisting}
+A coherent page transfer, or a barrier at the end, does not by itself make \code{counter++} atomic. Section~\ref{sec:discussion} explains why.
+
+\textbf{Errors.} All errors are reported through the return value and \code{errno}: \code{EINVAL} for invalid arguments and for releasing a page that is not held; \code{EBUSY} for a nested acquire, a barrier or finalize with a page held; \code{ETIMEDOUT} when the operation timeout expires; \code{ECONNRESET} after an \textsc{abort}, an \textsc{error}, an unexpected message or a lost connection; \code{EPROTO} when the coordinator rejects the registration; and \code{ENOSPC} when the local table of barrier ids is full. Once the session has failed, every later call fails immediately with \code{ECONNRESET}.
+
+%=====================================================================
+\section{Coherence and Publication Protocol}
+\label{sec:protocol}
+\subsection{Wire format}
+Every message is a fixed 20-byte big-endian header followed by an opaque payload (Table~\ref{tab:msgs}). The header carries the protocol version, the message type, the node id, the payload length, a 64-bit request id and the page id. No C structure or \code{enum} is written to the socket: two functions encode and decode the header field by field, and the decoder validates the version, the type and the length (at most 4160 bytes) before any field is trusted. Request ids correlate every reply with its request. An invalidation and its acknowledgement carry the request id of the WRITE that caused them.
+
+\begin{table}[t]
+\caption{Message types. The page contents are transported as opaque bytes.}
+\label{tab:msgs}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{1.85cm}p{1.05cm}p{4.9cm}@{}}
+\toprule
+Type & Direction & Payload \\
+\midrule
+HELLO & W$\to$M & expected node count (4\,B) \\
+HELLO\_OK & M$\to$W & pages, nodes (4\,B each), run id (8\,B) \\
+ACQUIRE & W$\to$M & mode (1\,B) \\
+GRANT & M$\to$W & version (8\,B), has\_data (1\,B), [page, 4096\,B] \\
+RELEASE & W$\to$M & empty (READ) or page, 4096\,B (WRITE) \\
+RELEASE\_OK & M$\to$W & new version (8\,B) \\
+INVALIDATE & M$\to$W & empty; request id of the WRITE \\
+INV\_ACK & W$\to$M & empty; request id of the WRITE \\
+BARRIER, BARRIER\_OK & W$\to$M, M$\to$W & barrier id, generation (4\,B each) \\
+ERROR, ABORT & both & error code (4\,B) \\
+BYE & W$\to$M & empty \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Per-page state}
+For each page the coordinator keeps: the committed bytes and a 64-bit version; the active writer or none; a bitmask of active readers; a bitmask of workers that hold a cached copy, with the version of each copy; the bitmask of workers whose invalidation ACK is awaited; and a FIFO queue of pending requests. A worker can have at most one outstanding request in total, so the queue never holds more than four entries. Fig.~\ref{fig:pseudo} gives the grant logic. It runs after every change of the page's state.
+
+\begin{figure}[t]
+\begin{lstlisting}
+advance(page):                    // after every state change
+  while queue not empty:
+    r = head
+    if r.mode == READ:
+      if writer exists: return
+      grant(r); pop; readers += r.node; continue
+    // r is a WRITE
+    if writer exists or readers not empty: return
+    if not invalidations_sent:
+      pending = cached - {r.node}
+      send INVALIDATE to every node in pending
+      invalidations_sent = true
+    if pending not empty: return    // wait for ACKs
+    grant(r); pop; writer = r.node
+    invalidations_sent = false; return
+
+grant(r):  // permission always, data only if needed
+  with_data = not (r.node in cached and
+                   cver[r.node] == version)
+  cached += r.node; cver[r.node] = version
+  send GRANT(r, version, with_data)
+
+on INV_ACK(n):  pending -= n; cached -= n; advance
+on RELEASE(WRITE, bytes):
+  data = bytes; version++; writer = none
+  cached += writer; cver[writer] = version
+  send RELEASE_OK(version); advance
+\end{lstlisting}
+\caption{Directory logic of one page (pseudocode of the pure state machine in \code{page\_dir.c}).}
+\label{fig:pseudo}
+\end{figure}
+
+\subsection{Transitions}
+\textbf{READ acquisition.} If there is no active writer and no earlier WRITE waits in the queue, the reader is registered. It receives the committed data only if its cached copy is invalid or has another version; otherwise the grant carries only the version. Several readers coexist, and consecutive readers at the head of the queue are granted together.
+
+\textbf{WRITE acquisition.} The request waits until all earlier accesses finish. The coordinator then invalidates every \emph{other} cached copy and waits for all ACKs. Only then does it grant. The grant carries the latest committed version if the requester does not already hold it, and the coordinator records a single active writer. No other access to that page is granted while the writer is active.
+
+\textbf{WRITE release.} The coordinator receives the complete page, replaces the committed data, increments the version, \emph{then} answers the writer with \textsc{release\_ok}, and finally grants the requests that the release unblocks. A release whose length is not exactly 4096 bytes is rejected; an incomplete transfer never becomes a complete frame, so it is never published. The writer keeps its copy, which now equals the new committed version.
+
+\textbf{READ release.} The reader is removed from the active set and its copy stays as a revocable cache entry. No reply is needed: TCP delivers the messages of one connection in order, so any later message from that worker is processed after its release.
+
+\textbf{Order and progress.} Requests for a page are served in FIFO order, so a READ cannot overtake a queued WRITE and writers do not starve. Invalidations and ACKs are processed while acquisitions are pending, because the coordinator never blocks and the worker's receiver thread is separate from its application thread. A worker that leaves with \textsc{bye} holds no page and will never acknowledge again, so the coordinator forgets its cached copies and counts any ACK it still awaits from that worker as received.
+
+Fig.~\ref{fig:seq} shows the resulting message flow for a READ-to-WRITE transition. Table~\ref{tab:trace} in Section~\ref{sec:eval} shows the same transition as it appears in a real coordinator log.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\scriptsize,
+  msg/.style={->, thick},
+  lab/.style={midway, above, inner sep=1pt, font=\tiny}]
+  \foreach \x/\n in {0/{writer (node 0)}, 4.6/{coordinator}, 9.2/{reader (node 1)}, 13.8/{reader (node 2)}} {
+    \node[draw, rounded corners=2pt, inner sep=3pt] at (\x,0) {\n};
+    \draw[dashed, black!45] (\x,-0.3) -- (\x,-5.9);
+  }
+  \draw[msg] (0,-0.9) -- (4.6,-0.9) node[lab] {ACQUIRE(WRITE, page 0)};
+  \draw[msg] (4.6,-1.6) -- (9.2,-1.6) node[lab] {INVALIDATE};
+  \draw[msg] (4.6,-1.9) -- (13.8,-1.9) node[lab, pos=0.75] {INVALIDATE};
+  \draw[msg] (9.2,-2.6) -- (4.6,-2.6) node[lab] {INV\_ACK (copy dropped first)};
+  \draw[msg] (13.8,-2.9) -- (4.6,-2.9) node[lab, pos=0.75] {INV\_ACK};
+  \draw[msg] (4.6,-3.7) -- (0,-3.7) node[lab] {GRANT(WRITE, ver=1, no data)};
+  \node[font=\tiny, align=left, anchor=west] at (0.1,-4.2) {writer modifies its local page};
+  \draw[msg] (0,-4.7) -- (4.6,-4.7) node[lab] {RELEASE(4096 B)};
+  \draw[msg] (4.6,-5.4) -- (0,-5.4) node[lab] {RELEASE\_OK(ver=2)};
+  \node[font=\tiny, anchor=west, align=left] at (4.8,-4.95) {publish, \code{version++}, then answer};
+\end{tikzpicture}
+\caption{READ-to-WRITE transition of the readers/writer scenario: the grant is sent only after both invalidation ACKs, and the release is confirmed only after publication. The writer already holds version 1, so the grant carries no data.}
+\label{fig:seq}
+\end{figure*}
+
+\subsection{Barriers}
+A barrier is identified by an id and a generation. Each worker counts its own passes through an id; the coordinator accepts one arrival per worker for the generation that is currently open and rejects duplicates, stale or future generations, and new ids that do not start at generation zero. When the last worker arrives, the coordinator releases all workers with a reply that echoes each worker's own request id, and opens the next generation; a fast worker may therefore arrive for generation $g{+}1$ immediately after it is released from $g$. A barrier release moves no pages: visibility comes only from a write release and the next acquire. The table holds 64 barrier ids. If a worker leaves or fails while others wait in a barrier, the coordinator aborts the session, so the waiting workers wake with an error instead of waiting forever.
+
+\subsection{Invariants}
+\label{sec:invariants}
+\begin{description}
+\item[INV-1] A page has at most one active writer. If it exists, there are no active readers and no other valid cached copies.
+\item[INV-2] A granted access receives the latest version committed before its grant. While a writer is active, the older committed copy is never served.
+\item[INV-3] Modified data are published before \textsc{release\_ok} is sent, and every later acquire observes the publication.
+\item[INV-4] A WRITE is not granted before earlier accesses end and all required invalidation ACKs arrive. Duplicate ACKs are not counted twice.
+\end{description}
+INV-1 and INV-4 follow from \code{advance}: a WRITE is granted only when there is no writer, no reader and no awaited ACK, and each ACK also clears the sender's cached bit. The second clause of INV-4 holds because the awaited ACKs are a bitmask: an ACK from a worker whose bit is already clear, or with the wrong request id, is rejected as a protocol violation. INV-2 holds because the committed data change only on a WRITE release, and a grant either sends those bytes or is sent only when the requester's copy has the same version. INV-3 holds because \textsc{release\_ok} is emitted after the copy and the version increment, in the same step.
+
+%=====================================================================
+\section{Transport, Errors and Failure Policy}
+\label{sec:errors}
+\textbf{Complete I/O.} Sends and receives loop until the whole buffer is transferred~\cite{man-recv}. They handle partial transfers, \code{EINTR}, \code{EAGAIN} (by waiting in \code{poll()} with the remaining time, never by spinning), a closed peer and a reset connection. A frame is built in one buffer and written under the socket's send lock, so fragments of different messages cannot interleave. On Linux, sends use \code{MSG\_NOSIGNAL}. An environment variable, \code{DSM\_IO\_CHUNK}, caps every \code{send} and \code{recv} at 1--7 bytes to exercise the partial-I/O paths.
+
+\textbf{Validation before mutation.} The coordinator checks lengths, ranges, node ids, session state, modes and ACK correspondence \emph{before} it changes any state; a header whose node id differs from the connection's registered id is a violation. A violation in an active session produces an explicit \textsc{error} to the offender followed by a controlled abort of the session.
+
+\textbf{Timeouts and abort.} Every blocking library call has an operation timeout (10\,s by default, adjustable with \code{DSM\_TIMEOUT\_MS}). If a participant disconnects, the coordinator sends \textsc{abort} to the others and exits. In a worker, a lost connection or an \textsc{abort} marks the session as failed and wakes every waiting thread, including threads in a barrier. We do not reconnect, recover unpublished writes, persist data or tolerate partitions. The coordinator is a single point of failure by design.
+
+%=====================================================================
+\section{Design Decisions}
+\label{sec:decisions}
+\textbf{Pure directory.} The page logic in \code{page\_dir.c} performs no I/O and reads no clock. Every call validates first, returns an error without changing state when validation fails, and otherwise returns an ordered list of actions (grants, invalidations, release confirmations) that the event loop sends. This separation makes the protocol testable in isolation and keeps the event loop small.
+
+\textbf{Single-threaded coordinator.} One thread serializes every decision. There is no lock in the coordinator, the log is a total order of all transitions, and a slow peer cannot block the loop because reads are incremental. The cost is that all pages share one thread; Section~\ref{sec:eval} shows that, at four nodes, this is not where time is spent.
+
+\textbf{Whole-page transfers.} A WRITE release always sends 4096 bytes. Twins and diffs would reduce traffic for small writes~\cite{keleher1994treadmarks}, but they would complicate the publication step that INV-3 depends on.
+
+\textbf{Version-checked caching.} The coordinator tracks the version of each worker's copy. A grant without data is legal only when that version equals the committed version, and the worker library also rejects a grant without data if its copy is not of that version. This turns a coordinator bookkeeping error into a detected protocol error instead of silent staleness.
+
+\textbf{Abort on failure.} Aborting keeps the failure semantics simple: no state has to be reconstructed and no partial write can become visible.
+
+%=====================================================================
+\section{Verification}
+\label{sec:verification}
+Table~\ref{tab:tests} lists the automated tests. \code{make test} runs all of them under a global time limit; the recorded run passed all seven test scripts (\code{code/results/test\_results.log}).
+
+\begin{table*}[t]
+\caption{Automated tests run by \code{make test} and their recorded result (\code{code/results/test\_results.log}: 7 run, 0 failed). ``Network'' tests use real \code{dsm\_manager} processes over loopback TCP.}
+\label{tab:tests}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.4cm}p{1.4cm}p{11.6cm}r@{}}
+\toprule
+Test & Kind & What it checks & Result \\
+\midrule
+\code{t\_00\_build} & build & Artifacts exist; the coordinator rejects a call without required options. & PASS \\
+\code{t\_01\_transport} & socket pair & Framing and complete I/O for payloads of 0 to 4096 bytes, repeated with \code{DSM\_IO\_CHUNK} unset and set to 1, 2, \dots, 7 bytes per system call. & PASS \\
+\code{t\_02\_session} & network & Argument validation (coordinator and library); registration for $N=1,2,4$ with separate worker processes; id out of range; wrong node count; garbage header; duplicate id; late join; registration timeout; a worker killed with \code{SIGKILL} after the session started (coordinator aborts). & PASS \\
+\code{t\_03\_dir} & unit & Directed directory transitions and a randomized model: 300 seeds of 1500 steps, 4 nodes, 2 pages; checks SWMR as seen from outside, freshness of every grant, legality of grants without data, and that everything drains (106\,327 grants, 53\,489 writes). & PASS \\
+\code{t\_03\_coherence} & network & s1: two concurrent readers, a writer that needs two ACKs, re-reads with the new data and a cache hit. s3: four nodes, 400 exclusive increments on two pages mixed with checking reads (no torn page, monotonic counter, exact final counts). API misuse. Log audit of s1 and s3 (awk). & PASS \\
+\code{t\_04\_bar} & unit & Barrier state machine: generations, duplicate arrivals, stale and future generations, independent ids, the 64-id table limit, and a randomized model. & PASS \\
+\code{t\_04\_barrier} & network & 100 generations of id 0 plus 20 of id 1 for $N=1,2,4$ with a write and checking reads around every barrier; no premature release; barrier with a page held; a waiter wakes with an error within 5\,s when the other worker dies (timeout 30\,s). & PASS \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Directory model check.} Because the directory performs no I/O, a test drives it directly. The randomized model keeps its own record of the latest version and contents of each page, independent of the directory's internals, and checks every action the directory emits: each grant carries the latest version and bytes (INV-2); a grant without data is issued only when the node's copy really has that version; a writer is never granted next to another access (INV-1); an active access is never invalidated; and all requests are eventually served.
+
+\textbf{Log audit in the test suite.} \code{t\_03\_coherence.sh} replays the coordinator log of each scenario with \code{awk} and fails if a WRITE grant precedes an ACK of one of its invalidations (a \textsc{bye} counts as an ACK), if a writer is granted next to another access, or if a published version does not increase by exactly one. \code{t\_04\_barrier.sh} checks that every barrier release follows the $N$ arrivals of its generation.
+
+\textbf{Independent audit of the measurement logs.} We wrote a second auditor in Python (\code{code/analysis/dsm\_logs.py}) and ran it on all 25 logs used in Section~\ref{sec:eval}. It replays every event and checks: strictly increasing sequence numbers and monotonic time; INV-1 (no grant while a writer is active, no WRITE grant with active readers or with another valid copy); INV-4 (no WRITE grant before every invalidation it caused is acknowledged or its target has left; no duplicate ACK); INV-2 at the coordinator (the served version equals the last published version; a grant without data only when the node's copy has that version); INV-3 (each publication increments the version by one); every acquire granted exactly once; and one barrier arrival per node and generation, with the release after all $N$ arrivals. To make sure that a clean result is meaningful, the script first injects three faults into a correct log (a WRITE grant moved before its ACKs, a false cache hit, a duplicated ACK) and asserts that each is detected. All three were detected, and all 25 logs passed without violations.
+
+\textbf{What is not verified by the available results.} The repository contains build targets for AddressSanitizer with UndefinedBehaviorSanitizer and for ThreadSanitizer, but no sanitizer output is part of the result set, so we make no claim about them. Only the transport test runs with fragmented I/O; there is no recorded run of the whole suite with \code{DSM\_IO\_CHUNK} set. There is no recorded test that kills the coordinator. Section~\ref{sec:limits} lists these gaps.
+
+%=====================================================================
+\section{Experimental Evaluation}
+\label{sec:eval}
+\subsection{Setup and method}
+\textbf{Platform.} All measurements were collected on 2026-11-08 on one host: Intel Core i5-9300H (2.40\,GHz, 8 logical CPUs), about 32\,GB of memory, Linux 7.2.14 (Arch) x86\_64, GCC 16.2.1, TCP over loopback (\code{code/results/environment.txt}). Binaries were built with \code{-O2}. No run on two machines was performed.
+
+\textbf{Scenarios.} \code{scripts/collect\_logs.sh} runs each scenario five times with a fresh coordinator. Table~\ref{tab:scen} summarizes them. In the \emph{barrier loop}, round $r$ (of 50) has node $r \bmod N$ write page~0, a barrier, a READ by every node that checks the value, and a second barrier; 20 more barriers on a second id follow. In \emph{readers/writer (s1)}, node~0 writes page~0, nodes~1 and~2 hold READ access at the same time, node~0 writes again (two invalidations), and nodes~1 and~2 read twice. In \emph{contention (s3)}, each of four nodes performs 150 operations in a fixed cycle: WRITE page~0 (increment), READ page~0 (check), WRITE page~1 (increment). In these scenarios the workers are threads of one test process; each has its own context, TCP connection and receiver thread, so all DSM traffic still crosses loopback TCP.
+
+\textbf{Metrics.} All times come from the coordinator log: one \code{CLOCK\_MONOTONIC} clock with nanosecond resolution, so no duration mixes clocks. \emph{Acquire-to-grant} is the time between logging a received \textsc{acquire} and logging the \textsc{grant} it produces; it includes queueing, invalidation round trips and coordinator processing, and excludes the two loopback transits of the request and the grant. \emph{Barrier time} is measured in two ways: from the first arrival of a generation to its release, and from the last arrival to the release. For every metric we take one value per run (the run's median, because the distributions are skewed) and report the mean $\pm$ sample standard deviation over the $n=5$ runs. Pooled 5th and 95th percentiles over all operations are descriptive only. No run was discarded.
+
+\textbf{Traffic.} The log records events, not wire bytes. We derive messages and bytes from the event counts and the fixed sizes in \code{proto.h}: every message has a 20-byte header, and the payload sizes are those of Table~\ref{tab:msgs}. Each message is counted once, because only the coordinator logs. Header and payload bytes are reported separately, and a page counts as transferred once per \textsc{grant} with data and once per WRITE \textsc{release}.
+
+\begin{table}[t]
+\caption{Measured scenarios (5 runs each). Grants and barrier generations per run are identical in all runs. Session time is from session start to session end at the coordinator (mean $\pm$ SD over runs).}
+\label{tab:scen}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/tab_scenarios.tex}
+\end{table}
+
+\subsection{Barrier cost and the central coordinator}
+Fig.~\ref{fig:barrier} shows the barrier time. From first arrival to release it grows from 3.9 $\pm$ 0.8\us{} for one node to 25.8 $\pm$ 7.0\us{} for two and 60.2 $\pm$ 13.5\us{} for four. From \emph{last} arrival to release it stays between 3.2 and 3.9\us{} for all $N$ (3.9 $\pm$ 0.8, 3.4 $\pm$ 0.6 and 3.2 $\pm$ 0.1\us). The coordinator's own work to release a barrier therefore does not grow with $N$ in this range. The growth comes from waiting for the slowest worker: the time between the first and the last arrival, which depends on when each worker finishes its read and on thread scheduling. The pooled 95th percentile of the first-to-release time is 119.8\us{} for $N=2$ and 189.2\us{} for $N=4$, which shows occasional long delays of individual workers. The run-to-run spread (minimum 42.4\us, maximum 75.5\us{} of the per-run median for $N=4$) is large compared with the coordinator's processing time.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig/fig_barrier_time.pdf}
+\caption{Barrier time at the coordinator for $N$ workers, 120 generations per run. Open markers: median of each of the 5 runs; filled markers with error bars: mean $\pm$ SD of those medians. The first-arrival curve includes the skew between workers; the last-arrival curve is the coordinator's processing.}
+\label{fig:barrier}
+\end{figure}
+
+\subsection{Acquire latency and the cost of invalidation}
+\label{sec:grantlat}
+Fig.~\ref{fig:grant} groups acquire-to-grant times by the number of copies the coordinator had to invalidate. The four left groups come from idle pages, where the barriers ensure that no other access is pending. A READ on an idle page is granted in 4.4 $\pm$ 0.3\us{} (barrier loop, $N=4$). A WRITE that invalidates one copy takes 30.9 $\pm$ 2.1\us{} ($N=2$) and one that invalidates three copies takes 60.2 $\pm$ 4.5\us{} ($N=4$). Each additional copy adds roughly 15\us{} on this host, because the coordinator sends the invalidations one after another and each worker's receiver thread must wake up, drop the copy and answer. In s1 the WRITE that invalidates two copies took 61.8 $\pm$ 20.5\us{} (the five runs gave 41.1, 67.8, 94.3, 51.4 and 54.5\us), while the WRITE without invalidations took 9.2 $\pm$ 1.5\us. With only one such event per run, this pair has a large spread and is consistent with, but not a precise estimate of, the trend of the barrier loop.
+
+The two right groups come from the contention scenario. Every class waits about the same: READ 114.7 $\pm$ 4.0\us{} and WRITE 114.8 $\pm$ 6.9\us{} (per-run medians), with pooled 5th--95th percentiles of 6.5--224.7\us{} and 32.7--222.8\us. Here the time is dominated by \emph{queueing}: a request waits in the page's FIFO behind other nodes' accesses, and a READ behind a WRITE waits for that WRITE's whole invalidation round and release. Only 12 of the 2000 WRITE grants (0.6\%) found no copy to invalidate; their per-run median was 6.3 $\pm$ 0.7\us.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig/fig_grant_latency.pdf}
+\caption{Acquire-to-grant time by number of invalidated copies. Left: idle pages (READ and 3-copy WRITE from the $N=4$ barrier loop, 1-copy WRITE from $N=2$, 2-copy WRITE from s1, where all 5 values are shown). Right: four-node contention (hatched). Boxes: quartiles; line: median; whiskers: 5th--95th percentile; $n$: grants over 5 runs.}
+\label{fig:grant}
+\end{figure}
+
+Table~\ref{tab:trace} reconstructs the READ-to-WRITE transition of s1 from the log of run~1. Nodes~2 and~1 release their READ access, node~0 requests WRITE, the coordinator sends two invalidations, and the grant (sequence 21) is logged only after both ACKs (sequences 19 and 20). The grant carries no data because node~0 already holds version~1, and the release is confirmed with version~2 after the 4096-byte page is received. The same order holds in all five runs: the grant follows the last ACK by 2.4 to 3.7\us, and each ACK arrives 26.6 to 67.7\us{} after its invalidation was logged.
+
+\begin{table}[t]
+\caption{Coordinator log of one READ-to-WRITE transition on page 0 (s1, run 1, 3 nodes). $\Delta t$ is relative to the WRITE request.}
+\label{tab:trace}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/tab_trace.tex}
+\end{table}
+
+\subsection{Coherence traffic and cache reuse}
+Table~\ref{tab:traffic} gives the derived traffic per run. Whole pages dominate the bytes: page transfers account for 93--98\% of all bytes in every scenario, and headers for only 66\,KiB of about 4\,MiB in the contention run. Control messages, however, dominate the message count. In the barrier loop with $N=1$, every READ is a version-match hit (0\% of READ grants carry data), yet each still costs an \textsc{acquire} and a \textsc{grant}. With $N=2$ and $N=4$, the node that wrote in a round also reads its own write without a transfer, so 50\% and 75\% of READ grants carry the page, and every WRITE except the first of each run invalidates exactly $N{-}1$ copies (49 and 147 invalidations per run). In s1, 20 of the 30 READ grants (66.7\%) carry the page; the repeated read after the second publication is a hit. The cache saves \emph{data}, never the request: permission is always obtained from the coordinator.
+
+Under contention, replication brings almost no benefit. Because every WRITE invalidates the other nodes' copies, 95.5\% of READ grants and 99.7\% of WRITE grants carry the page. Each WRITE invalidated 1.47 copies on average (0.6\% none, 56.1\% one, 39.4\% two, 4.0\% three). In each contention run, one or two invalidations were never acknowledged because the target node had already sent \textsc{bye}; the coordinator counts the departure as the ACK, and the audit confirms that no WRITE was granted while a live node still held a copy.
+
+\begin{table}[t]
+\caption{Derived traffic per run (mean $\pm$ SD over 5 runs; values without SD are identical in all runs). Headers are 20\,B per message; payload includes page bytes. Pages: page transfers (grants with data plus WRITE releases).}
+\label{tab:traffic}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/tab_traffic.tex}
+\end{table}
+
+\subsection{Planned experiments not in the result set}
+Three further experiments were planned with at least five repetitions each: read locality (many reads inside one READ interval versus repeated acquires), false sharing ($N=2$ and $N=4$ counters in one page versus one page per node, comparing time, invalidations, pages transferred and bytes), and the cost of distribution (sequential versus distributed $\pi$ with the same $T$ for $N=1,2,4$). It also planned the shared counter ($K=1000$) and $\pi$ ($T=100\,003$) applications. None of these workloads appears in \code{code/results}, and the applications are not present in \code{code/}. We therefore report no numbers for them. The measurements above answer part of the same questions (cache hits save data but not messages; write cost grows with the number of copies), but they do not replace those comparisons.
+
+%=====================================================================
+\section{Discussion}
+\label{sec:discussion}
+\textbf{What per-page exclusion guarantees.} Between acquire and release, no other node reads or writes the page, and the next acquirer observes the published bytes (INV-1 to INV-3). This makes a read-modify-write on \emph{one} page atomic, as the 400 exact increments of the contention test show. It does not make an operation on \emph{several} pages atomic. A worker may hold only one page, so a multi-page update is a sequence of separate intervals, and another worker can observe the state between them. A final barrier cannot repair lost increments. A lost update happens \emph{before} the barrier, when two nodes read the same old value and both write back value~+1; the barrier only orders operations that already happened, and it transfers no pages. Only exclusion over the whole read-modify-write prevents the loss.
+
+\textbf{The central coordinator.} One decision point makes the invariants easy to state and to check: the log is a total order of all transitions, so a short script can replay it, and the pure directory can be tested by simulation without a network. The costs are throughput, latency and availability. Every acquire is a round trip to the coordinator, and every WRITE adds one invalidation round per cached copy. Our data show that, with up to four nodes on loopback, the coordinator's processing is not the bottleneck: it releases a barrier in 3--4\us{} regardless of $N$. The visible costs are the protocol round trips (about 15\us{} per additional copy invalidated) and, under contention, queueing in the per-page FIFO (about 115\us{} per acquire). With more nodes, more pages in use, or a real network, the single thread and the round trips would become limiting. The coordinator is also a single point of failure: if it stops, the session ends, and the abort policy is simple precisely because no state must be recovered.
+
+\textbf{Independent data on one page.} When independent variables share a page, a write to one of them invalidates the copies that other nodes hold for their own variables, and each node must fetch 4096 bytes again although only a few bytes changed. The contention scenario shows the mechanism, although it shares a counter on purpose rather than placing independent counters on one page: each WRITE invalidated 1.47 copies on average and almost every later access needed a full transfer. Read replication pays when reads dominate and writes are rare, because copies are reused by version match (the 0\% data rate of the single-node barrier loop, the repeated read in s1). It raises the cost of writing as the number of copies grows, because each WRITE must collect one ACK per copy (Fig.~\ref{fig:grant}). We expect one page per node to remove the invalidations and transfers caused by false sharing without changing the number of control acquires, but the planned false-sharing experiment that would show this is not in the result set.
+
+\textbf{Costs hidden by the shared-memory interface.} The API looks like memory access, but every acquire is a message round trip, possibly a 4096-byte transfer, possibly an invalidation round on other nodes, and possibly a wait in a queue. None of these costs is visible in the source line \code{DSM\_acquire(ctx, p, WRITE)}. Our measurements put them between about 4\us{} (idle READ) and over 200\us{} (95th percentile under contention) on loopback.
+
+\textbf{Comparison with a transparent DSM.} A transparent page-based DSM, as in IVY~\cite{li1989memory}, maps the shared region and lets the hardware detect accesses: a read to an invalid page or a write to a read-only page raises a fault, the handler runs the coherence protocol, changes the page protection and restarts the instruction. Our contract differs in three ways. First, the interval of an access is explicit: we know exactly when a node starts and stops using a page, so we never have to guess when to give it up. Second, access to an unauthorized page is not trapped; it is a contract violation that the library cannot detect. Third, the guarantee is per acquire/release interval of one page, not a sequentially consistent view of the whole memory~\cite{lamport1979multiprocess} and not lazy release consistency with multiple writers~\cite{keleher1994treadmarks}. To recover transparency, the prototype would need: a DSM region reserved at known addresses and protected with \code{mprotect}~\cite{man-mmap}; a \code{SIGSEGV} handler that separates DSM faults from real errors; a design in which the handler only uses async-signal-safe operations~\cite{man-signal-safety} and hands the network communication and coordination to another thread; a policy for when to release a page, since there is no explicit release; and, to avoid sending whole pages for small changes, write detection with twins and diffs. None of this is implemented.
+
+%=====================================================================
+\section{Limitations and Threats to Validity}
+\label{sec:limits}
+\textbf{Missing results.} The planned applications (shared counter, $\pi$, readers/writer application, granularity comparison) and the three planned experiments (read locality, false sharing, cost of distribution) are not in the result set. There are no recorded sanitizer runs, no run of the whole test suite with fragmented I/O, and no test that kills the coordinator. Workers do not log; messages and bytes are derived from the coordinator log and the protocol sizes rather than counted on the wire.
+
+\textbf{Internal validity.} The coordinator writes and flushes one log line per event, and that cost is inside every measured interval. The measured workers are threads of one process on an 8-CPU host: with four nodes, four application threads, four receiver threads and the coordinator compete for CPUs, so part of the skew and of the tail latencies may come from scheduling rather than from the protocol. Coordinator-side times exclude the transit of the request and of the grant. Some events are rare: the s1 WRITE with two invalidations occurs once per run (five values in total).
+
+\textbf{External validity.} All runs use loopback TCP on one machine. A real network adds latency to every round trip, so the absolute values here are lower bounds for a distributed deployment. The scenarios are test workloads, not applications. Results cover $N \le 4$ and one or two pages.
+
+\textbf{Design limits.} The session aborts on any failure; there is no recovery. Each worker can hold one page; at most four workers and 256 pages are supported. Timed waits in the library use \code{CLOCK\_REALTIME} for the condition-variable deadline, so a wall-clock jump could stretch or shorten a timeout.
+
+%=====================================================================
+\section{Conclusion and Future Work}
+We built an explicit-access DSM whose coherence logic is a small pure state machine behind a single-threaded coordinator. Directed and randomized tests of the directory, integration tests over loopback and two independent log audits give concrete evidence for the SWMR and publication invariants: all 25 measurement logs are free of violations, and the auditor detects injected faults. The coordinator-side measurements show the cost structure of the design on one host: coordinator processing of a few microseconds, an invalidation round that grows by about 15\us{} per cached copy, and queueing that dominates acquire latency under contention. Whole pages make up more than 93\% of the bytes, while caching saves data but never the request to the coordinator.
+
+The remaining work is: implementing and measuring the four planned applications, running the read-locality, false-sharing and distribution-cost experiments with five repetitions each, recording sanitizer runs, fragmented runs of the whole suite and a coordinator failure, adding worker-side logs with counted bytes, and repeating the measurements on two machines.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

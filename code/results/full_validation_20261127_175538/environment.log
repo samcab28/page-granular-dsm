@@ -1,0 +1,60 @@
+Date:
+vie 27 nov 17:55:38 CST 2026
+
+Kernel:
+Linux Elvex 7.3.6-arch1-1 #1 SMP PREEMPT_DYNAMIC Tue, 24 Nov 2026 04:08:01 +0000 x86_64 GNU/Linux
+
+Operating system:
+NAME="Arch Linux"
+PRETTY_NAME="Arch Linux"
+ID=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://archlinux.org/"
+DOCUMENTATION_URL="https://wiki.archlinux.org/"
+SUPPORT_URL="https://bbs.archlinux.org/"
+BUG_REPORT_URL="https://gitlab.archlinux.org/groups/archlinux/-/issues"
+PRIVACY_POLICY_URL="https://terms.archlinux.org/docs/privacy-policy/"
+LOGO=archlinux-logo
+
+GCC:
+gcc (GCC) 16.2.1 20260810
+Copyright (C) 2026 Free Software Foundation, Inc.
+Esto es software libre; vea el código para las condiciones de copia.  NO hay
+garantía; ni siquiera para MERCANTIBILIDAD o IDONEIDAD PARA UN PROPÓSITO EN
+PARTICULAR
+
+
+Make:
+GNU Make 4.4.1
+Este programa fue construido para x86_64-pc-linux-gnu
+Copyright (C) 1988-2023 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+Docker:
+Docker version 29.10.1, build c48360f51c
+
+Git commit:
+1dcffd5087b20b9c5844d15b516737e4b41b2e42
+
+Git branch:
+main
+
+Git status:
+?? results/asan_20261127_173804/
+?? results/docker_20261127_175324.log
+?? results/full_validation_20261127_175538/
+?? results/stress_20261127_174307/
+?? results/stress_20261127_174335/
+?? results/tests_20261127_172941/
+?? results/tests_20261127_173124/
+?? results/tests_20261127_173231/
+?? results/tests_20261127_173303/
+?? results/tsan_20261127_174059/
+?? run_all_tests.sh
+?? run_asan_tests.sh
+?? run_full_validation.sh
+?? run_stress_tests.sh
+?? run_tsan_tests.sh
